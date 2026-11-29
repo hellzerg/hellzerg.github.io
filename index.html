@@ -1,14 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="el">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1eadc">
-  <meta name="description" content="Ονειροπόλος — dispatches from the edges of the known world, where antiquarian curiosities and unquiet things are recorded.">
+  <meta name="theme-color" content="#f3edf1">
+  <script>
+    (() => {
+      const hour = new Date().getHours();
+      document.documentElement.dataset.theme = hour >= 7 && hour < 19 ? "day" : "night";
+    })();
+  </script>
+  <meta name="description" content="Ονειροπόλος — ιστορίες από τα σύνορα του ύπνου, της φαντασίας και του ανεξήγητου.">
+  <meta property="og:locale" content="el_GR">
   <title>Ονειροπόλος</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/sigil.svg">
   <meta property="og:title" content="Ονειροπόλος">
-  <meta property="og:description" content="Dispatches from the edges of the known world.">
+  <meta property="og:description" content="Ένα μικρό έντυπο στα σύνορα της εγρήγορσης και του ονείρου.">
   <link rel="stylesheet" href="assets/css/site.css">
   <script type="module" src="assets/js/app.js"></script>
 </head>
@@ -17,38 +24,36 @@
   <div class="site-shell">
     <header class="masthead">
       <div class="masthead-rule masthead-rule--top">
-        <span>VOL. I&nbsp; · &nbsp;NO. 001</span>
-        <span class="masthead-motto">A record of the curious, the forbidden &amp; the unknown</span>
-        <span id="publication-date">EST. 1893</span>
+        <span>ΤΟΜΟΣ Α΄ &nbsp; · &nbsp; ΑΡ. 001</span>
+        <span class="masthead-motto">Ιστορίες από τα σύνορα του ύπνου και του θαύματος</span>
+        <span id="publication-date">ΑΠΟ ΤΟ 1893</span>
       </div>
 
-      <a class="masthead-title" href="#/" aria-label="Ονειροπόλος — home">
+      <a class="masthead-title" href="#/" aria-label="Ονειροπόλος — Αρχική σελίδα">
         <span class="masthead-title__name">Ονειροπόλος</span>
       </a>
 
       <div class="masthead-rule masthead-rule--bottom">
-        <span>OBSERVE · RECORD · QUESTION</span>
-        <span class="masthead-ornament" aria-hidden="true">✦ &nbsp; ✧ &nbsp; ✦</span>
-        <span>ONE SHILLING</span>
+        <span>ΑΝΑΜΕΣΑ ΣΤΟΝ ΥΠΝΟ ΚΑΙ ΤΑ ΑΣΤΡΑ</span>
+        <span class="masthead-ornament" aria-hidden="true">✧ &nbsp; ☾ &nbsp; ✧</span>
+        <span>ΜΙΑ ΗΣΥΧΗ ΜΟΡΦΗ ΘΑΥΜΑΣΜΟΥ</span>
       </div>
     </header>
 
-    <nav class="category-nav" aria-label="Article categories">
-      <div class="category-nav__label">Read by subject</div>
-      <div id="category-list" class="category-list">
-        <button class="category-button is-active" type="button" data-category="All">All dispatches</button>
-      </div>
+    <nav class="category-nav" aria-label="Κατηγορίες άρθρων" hidden>
+      <div class="category-nav__label">Περιήγηση ανά θεματική</div>
+      <div id="category-list" class="category-list"></div>
     </nav>
 
     <main id="app" class="main-content" tabindex="-1">
-      <div class="loading-state">The presses are warming…</div>
+      <div class="loading-state">Οι σελίδες μαζεύουν ακόμη τα όνειρά τους…</div>
     </main>
 
     <footer class="site-footer">
       <div class="site-footer__rule" aria-hidden="true"></div>
       <p class="site-footer__name">Ονειροπόλος</p>
-      <p class="site-footer__motto">Dispatches from the edges of the known world.</p>
-      <p class="site-footer__small">An independent fictional periodical · Published from no fixed address</p>
+      <p class="site-footer__motto">Ένα μικρό έντυπο στα σύνορα της εγρήγορσης και του ονείρου.</p>
+      <p class="site-footer__small">Ανεξάρτητη έκδοση · Κάπου ανάμεσα στο σούρουπο και την αυγή</p>
     </footer>
   </div>
 </body>

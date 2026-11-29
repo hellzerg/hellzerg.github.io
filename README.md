@@ -1,84 +1,102 @@
 # Ονειροπόλος
 
-A small, framework-free Victorian / cosmic-horror newspaper for GitHub Pages. It uses plain HTML, CSS and JavaScript modules; articles are written in Markdown and loaded in the browser. There is no build step, backend, package manager or runtime dependency.
+Μια ανεξάρτητη, ονειρική εφημερίδα με ατμόσφαιρα βικτωριανού εντύπου και λογοτεχνίας του αλλόκοτου. Η ιστοσελίδα αποτελείται από απλά αρχεία HTML, CSS και JavaScript. Τα άρθρα γράφονται σε Markdown και φορτώνονται απευθείας από τον φυλλομετρητή. Δεν απαιτούνται πλαίσιο εργασίας, διαδικασία μεταγλώττισης, διακομιστής ή εξωτερικές βιβλιοθήκες.
 
-## Publish with GitHub Pages
+## Εμφάνιση ανάλογα με την τοπική ώρα
 
-1. Copy the contents of this folder into the root of your existing `username.github.io` repository, replacing the matching site files.
-2. Keep your current GitHub Pages publishing configuration and working deployment workflow unchanged.
-3. Commit and push. The existing Pages deployment will publish the updated site.
+Η χρωματική παλέτα επιλέγεται από την τοπική ώρα της συσκευής του επισκέπτη:
 
-The site works at a user/organisation Pages root and under a project Pages sub-path (for example, `/my-paper/`). `.nojekyll` is included as a safeguard so Markdown articles and other static files are not processed by Jekyll when branch-based publishing is used.
+- **Ημερήσιο ονειρικό θέμα:** 07:00–18:59 — απαλό λιλά, τριανταφυλλί αποχρώσεις και διακριτικό φασκόμηλο.
+- **Νυχτερινό ονειρικό θέμα:** 19:00–06:59 — βαθύ λουλακί, βιολετί και φωτισμός σε τόνους σεληνόφωτος.
 
-## Add an article
+Η εναλλαγή γίνεται αυτόματα στις 07:00 και στις 19:00, χωρίς ανανέωση της σελίδας. Δεν ζητείται πρόσβαση στην τοποθεσία και δεν πραγματοποιείται δικτυακή κλήση για τον εντοπισμό της ώρας.
 
-1. Create a Markdown file in `articles/`, for example `articles/the-iron-door.md`.
-2. Add frontmatter at the very top:
+## Δημοσίευση στο GitHub Pages
 
-```yaml
----
-title: The Iron Door
-slug: the-iron-door
-date: 2026-12-03
-category: Antiquarian Notes
-author: E. Vale
-excerpt: A short introduction that appears on the front page.
-cover: ../assets/images/iron-door.jpg
-featured: false
----
+1. Αντιγράψτε τα περιεχόμενα αυτού του φακέλου στη ρίζα του υπάρχοντος αποθετηρίου `hellzerg.github.io`, αντικαθιστώντας τα αντίστοιχα αρχεία.
+2. Διατηρήστε τη ρύθμιση δημοσίευσης του GitHub Pages και το ήδη λειτουργικό αρχείο ροής εργασιών `.github/workflows/pages.yml` χωρίς αλλαγές.
+3. Καταχωρίστε τις αλλαγές. Η επόμενη δημοσίευση θα ενημερώσει την ιστοσελίδα.
 
-Your article begins here.
+Διατηρήστε επίσης το κενό αρχείο `.nojekyll`. Το παρόν πακέτο δεν περιλαμβάνει ούτε αντικαθιστά τη ροή εργασιών δημοσίευσης που υπάρχει ήδη στο αποθετήριό σας.
 
-![An iron door beneath an old arch.](../assets/images/iron-door.jpg "The door at Ashcombe Hall.")
+**Προσοχή στα ήδη δημοσιευμένα άρθρα:** αν το `articles/index.json` περιέχει τις διαδρομές δικών σας άρθρων, διατηρήστε τις. Μην αντικαταστήσετε τον υπάρχοντα κατάλογο με μια κενή λίστα. Η νέα έκδοση αναγνωρίζει και τον προηγούμενο τύπο καταλόγου, επομένως δεν χρειάζεται να αλλάξετε τις υπάρχουσες καταχωρίσεις για να συνεχίσουν να εμφανίζονται.
 
-## A second heading
+## Προσθήκη άρθρου
 
-Continue writing in Markdown. Images can be placed wherever they belong in the article.
-```
+Κάθε άρθρο αποτελεί ξεχωριστό αρχείο Markdown μέσα στον φάκελο `articles/`. Για να δημοσιεύσετε ένα νέο άρθρο:
 
-3. Add the Markdown file path to `articles/index.json`:
+1. Ανεβάστε τις εικόνες του στον φάκελο `assets/images/`.
+2. Αντιγράψτε το αρχείο `articles/_template.md` και δώστε στο αντίγραφο ένα νέο όνομα, για παράδειγμα `articles/ο-κηπος-περα-απο-τον-υπνο.md`.
+3. Συμπληρώστε τα στοιχεία του άρθρου και γράψτε το κείμενό σας στα ελληνικά.
+4. Προσθέστε τη διαδρομή του νέου αρχείου στον πίνακα `άρθρα` του `articles/index.json`.
+5. Καταχωρίστε τις αλλαγές. Η επόμενη δημοσίευση θα εμφανίσει το άρθρο.
+
+Παράδειγμα περιεχομένου του `articles/index.json`:
 
 ```json
 {
-  "articles": [
-    "articles/the-blackwater-light.md",
-    "articles/the-pallid-moon.md",
-    "articles/a-catalogue-of-impossible-things.md",
-    "articles/the-iron-door.md"
+  "άρθρα": [
+    "articles/ο-κηπος-περα-απο-τον-υπνο.md",
+    "articles/η-σιωπηλη-θαλασσα.md"
   ]
 }
 ```
 
-4. Commit and push. GitHub Pages will publish the new article with the next site deployment.
+Για κάθε επόμενο άρθρο, προσθέστε μία ακόμη διαδρομή στον ίδιο πίνακα. Χρησιμοποιήστε κόμμα ανάμεσα στις καταχωρίσεις. Ο φυλλομετρητής δεν μπορεί να απαριθμήσει αυτόματα τα αρχεία ενός φακέλου στο GitHub Pages, επομένως ο κατάλογος αυτός είναι απαραίτητος. Το κείμενο και τα στοιχεία κάθε άρθρου παραμένουν μέσα στο αντίστοιχο αρχείο Markdown.
 
-### Frontmatter fields
+## Στοιχεία άρθρου
 
-| Field | Required | Purpose |
+Στην αρχή κάθε αρχείου Markdown υπάρχει μια ενότητα μεταξύ δύο γραμμών με τρεις παύλες. Χρησιμοποιήστε τα ακόλουθα ελληνικά πεδία:
+
+| Πεδίο | Υποχρεωτικό | Χρήση |
 |---|---:|---|
-| `title` | Yes | Article headline |
-| `slug` | No | Stable URL fragment; defaults to the filename |
-| `date` | Recommended | ISO date (`YYYY-MM-DD`), also used for newest-first sorting |
-| `category` | Yes | Creates the category navigation item automatically |
-| `author` | No | Byline; defaults to `The Editor` |
-| `excerpt` | Recommended | Front-page summary and article deck |
-| `cover` | No | Image used on the front page; path is relative to the Markdown file |
-| `featured` | No | Set `true` to nominate the lead story |
+| `τίτλος` | Ναι | Ο τίτλος που εμφανίζεται ως επικεφαλίδα. |
+| `σύνδεσμος` | Όχι | Μοναδικό αναγνωριστικό για τη διεύθυνση του άρθρου. Αν παραλειφθεί, χρησιμοποιείται το όνομα του αρχείου. |
+| `ημερομηνία` | Συνιστάται | Ημερομηνία στη μορφή `ΕΕΕΕ-ΜΜ-ΗΗ`, για ταξινόμηση από το νεότερο προς το παλαιότερο. |
+| `κατηγορία` | Συνιστάται | Η θεματική ενότητα. Δημιουργείται αυτόματα φίλτρο για κάθε διαφορετική κατηγορία. |
+| `συντάκτης` | Όχι | Το όνομα του συντάκτη. Αν παραλειφθεί, εμφανίζεται «Η Σύνταξη». |
+| `περίληψη` | Συνιστάται | Μικρή εισαγωγή που εμφανίζεται στην αρχική σελίδα. |
+| `εξώφυλλο` | Όχι | Η εικόνα που συνοδεύει το άρθρο στην αρχική σελίδα. Η διαδρομή είναι σχετική με το αρχείο Markdown. |
+| `προβεβλημένο` | Όχι | Ορίστε `ναι` για να προταθεί ως κύριο άρθρο. |
 
-Use a unique `slug` for every article. If multiple articles are marked `featured`, the newest one is used within the selected category.
-
-## Markdown supported
-
-The built-in lightweight renderer supports paragraphs, headings, **bold**, *italic*, inline code, links, unordered and ordered lists, blockquotes, horizontal rules, fenced code blocks and images.
-
-Use standard Markdown image syntax. The image path is resolved relative to the `.md` file, not relative to `index.html`:
+Παράδειγμα ολοκληρωμένου άρθρου:
 
 ```markdown
-![Description of the image](../assets/images/engraving.jpg "Optional caption")
+---
+τίτλος: Ο κήπος πέρα από τον ύπνο
+σύνδεσμος: ο-κηπος-περα-απο-τον-υπνο
+ημερομηνία: 2026-12-03
+κατηγορία: Ονειρικές περιπλανήσεις
+συντάκτης: Ε. Βέιλ
+περίληψη: Ένας κήπος εμφανίζεται μόνο σε όσους ονειρεύονται κάτω από το χειμωνιάτικο φεγγάρι.
+εξώφυλλο: ../assets/images/κήπος.jpg
+προβεβλημένο: ναι
+---
+
+Η πρώτη παράγραφος του άρθρου αρχίζει εδώ. Γράψτε με φυσική ροή.
+
+![Ένας κήπος κάτω από το φεγγάρι.](../assets/images/κήπος.jpg "Ο κήπος πριν από την αυγή.")
+
+## Η κρυφή είσοδος
+
+Συνεχίστε την αφήγηση με όσες παραγράφους και ενότητες χρειάζεστε.
 ```
 
-A standalone image becomes a responsive editorial figure with a caption. On desktop, article text is set in two newspaper-like columns and figures span both columns; on narrow screens, the text becomes one readable column. Keep image files in the repository (for example under `assets/images/`) so they are published with the site.
+Χρησιμοποιήστε διαφορετικό αναγνωριστικό για κάθε άρθρο. Αν υπάρχουν περισσότερα από ένα άρθρα με `προβεβλημένο: ναι`, επιλέγεται το νεότερο στην τρέχουσα θεματική ενότητα. Παραλείψτε το πεδίο `εξώφυλλο` όταν δεν υπάρχει εικόνα εξωφύλλου.
 
-## Project structure
+## Εικόνες και μορφοποίηση κειμένου
+
+Χρησιμοποιήστε τη σύνταξη εικόνας του Markdown. Η διαδρομή της εικόνας υπολογίζεται σε σχέση με το αρχείο του άρθρου και όχι σε σχέση με το `index.html`:
+
+```markdown
+![Περιγραφή της εικόνας](../assets/images/χαρακτικό.jpg "Προαιρετική λεζάντα")
+```
+
+Οι εικόνες που τοποθετούνται μόνες τους σε γραμμή εμφανίζονται ως προσαρμοζόμενες εικόνες με λεζάντα. Σε μεγάλες οθόνες το κείμενο ρέει σε δύο στήλες και οι εικόνες καταλαμβάνουν όλο το πλάτος. Σε κινητά εμφανίζεται μία ευανάγνωστη στήλη.
+
+Υποστηρίζονται παράγραφοι, επικεφαλίδες, **έντονα** και *πλάγια* γράμματα, σύνδεσμοι, λίστες, παραθέματα, οριζόντιες γραμμές, αποσπάσματα κώδικα και εικόνες.
+
+## Δομή αρχείων
 
 ```text
 .
@@ -87,11 +105,13 @@ A standalone image becomes a responsive editorial figure with a caption. On desk
 ├── .nojekyll
 ├── articles/
 │   ├── index.json
-│   └── *.md
-└── assets/
-    ├── css/site.css
-    ├── js/app.js
-    └── images/
+│   └── _template.md
+├── assets/
+│   ├── css/site.css
+│   ├── js/app.js
+│   └── images/
+└── .github/
+    └── workflows/pages.yml   # Διατηρήστε το υπάρχον αρχείο δημοσίευσης
 ```
 
-The browser cannot enumerate files in a GitHub Pages directory, so `articles/index.json` is the small article manifest. It contains paths only; all article metadata and writing remain in Markdown.
+Η πλοήγηση θεματικών ενοτήτων δημιουργείται αυτόματα από το πεδίο `κατηγορία` των δημοσιευμένων άρθρων. Δεν χρειάζεται ξεχωριστός κατάλογος κατηγοριών. Μια κατηγορία παύει να εμφανίζεται όταν δεν υπάρχει πλέον άρθρο που να τη χρησιμοποιεί. Η γραμμή κατηγοριών παραμένει κρυφή μέχρι να δημοσιευτεί το πρώτο άρθρο.

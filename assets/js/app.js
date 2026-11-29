@@ -2,23 +2,63 @@ const SITE_ROOT = new URL("../../", import.meta.url);
 const INDEX_URL = new URL("articles/index.json", SITE_ROOT);
 const app = document.querySelector("#app");
 const categoryList = document.querySelector("#category-list");
+const categoryNav = document.querySelector(".category-nav");
+const themeColor = document.querySelector('meta[name="theme-color"]');
 const publicationDate = document.querySelector("#publication-date");
 const PUBLICATION_NAME = "Ονειροπόλος";
 
 let articles = [];
-let activeCategory = "All";
+let activeCategory = "Όλα";
+let themeTimer;
 
-publicationDate.textContent = new Intl.DateTimeFormat("en-GB", {
+function applyLocalTimeTheme() {
+  const now = new Date();
+  const hour = now.getHours();
+  const theme = hour >= 7 && hour < 19 ? "day" : "night";
+  document.documentElement.dataset.theme = theme;
+  themeColor?.setAttribute("content", theme === "day" ? "#f3edf1" : "#191d31");
+
+  // Schedule the next change at 07:00 or 19:00 in the visitor's local time zone.
+  const nextChange = new Date(now);
+  if (hour >= 19 || hour < 7) {
+    nextChange.setHours(7, 0, 0, 0);
+    if (nextChange <= now) nextChange.setDate(nextChange.getDate() + 1);
+  } else {
+    nextChange.setHours(19, 0, 0, 0);
+  }
+
+  window.clearTimeout(themeTimer);
+  themeTimer = window.setTimeout(applyLocalTimeTheme, Math.max(1000, nextChange.getTime() - now.getTime() + 50));
+}
+
+applyLocalTimeTheme();
+window.addEventListener("focus", applyLocalTimeTheme);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) applyLocalTimeTheme();
+});
+
+publicationDate.textContent = new Intl.DateTimeFormat("el-GR", {
   day: "2-digit",
   month: "long",
   year: "numeric"
-}).format(new Date()).toUpperCase();
+}).format(new Date()).toLocaleUpperCase("el-GR");
 
 function escapeHtml(value = "") {
   return String(value).replace(/[&<>"']/g, character => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
 }
+
+const FRONTMATTER_FIELDS = new Map([
+  ["τίτλος", "title"], ["title", "title"],
+  ["σύνδεσμος", "slug"], ["slug", "slug"],
+  ["ημερομηνία", "date"], ["date", "date"],
+  ["κατηγορία", "category"], ["category", "category"],
+  ["συντάκτης", "author"], ["author", "author"],
+  ["περίληψη", "excerpt"], ["excerpt", "excerpt"],
+  ["εξώφυλλο", "cover"], ["cover", "cover"],
+  ["προβεβλημένο", "featured"], ["featured", "featured"]
+]);
 
 function parseFrontmatter(markdown) {
   const normalized = markdown.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
@@ -33,13 +73,15 @@ function parseFrontmatter(markdown) {
   for (const line of normalized.slice(4, end).split("\n")) {
     const separator = line.indexOf(":");
     if (separator < 1) continue;
-    const key = line.slice(0, separator).trim();
+    const sourceKey = line.slice(0, separator).trim().toLocaleLowerCase("el-GR");
+    const key = FRONTMATTER_FIELDS.get(sourceKey);
+    if (!key) continue;
     let value = line.slice(separator + 1).trim();
     if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
       value = value.slice(1, -1);
-    } else if (value === "true") {
+    } else if (value === "ναι" || value === "true") {
       value = true;
-    } else if (value === "false") {
+    } else if (value === "όχι" || value === "false") {
       value = false;
     }
     metadata[key] = value;
@@ -228,10 +270,10 @@ function renderMarkdown(markdown, markdownUrl) {
 }
 
 function formatDate(value) {
-  if (!value) return "Undated";
+  if (!value) return "Χωρίς ημερομηνία";
   const date = new Date(`${value}T00:00:00`);
   if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(date);
+  return new Intl.DateTimeFormat("el-GR", { day: "numeric", month: "long", year: "numeric" }).format(date);
 }
 
 function articleImage(article) {
@@ -242,10 +284,10 @@ function articleImage(article) {
 function articleCard(article, featured = false) {
   const imageUrl = articleImage(article);
   const articleHref = `#/article/${encodeURIComponent(article.slug)}`;
-  const articleTitle = escapeHtml(article.title || "Untitled dispatch");
-  const category = escapeHtml(article.category || "Unclassified");
+  const articleTitle = escapeHtml(article.title || "Χωρίς τίτλο");
+  const category = escapeHtml(article.category || "Χωρίς κατηγορία");
   const excerpt = escapeHtml(article.excerpt || "");
-  const author = escapeHtml(article.author || "The Editor");
+  const author = escapeHtml(article.author || "Η Σύνταξη");
   const date = escapeHtml(formatDate(article.date));
 
   if (featured) {
@@ -256,7 +298,7 @@ function articleCard(article, featured = false) {
           <span class="article-kicker">${category}</span>
           <h3><a href="${articleHref}">${articleTitle}</a></h3>
           <p class="story-excerpt">${excerpt}</p>
-          <div class="article-byline">By ${author} &nbsp; · &nbsp; ${date}</div>
+          <div class="article-byline">Συντάκτης: ${author} &nbsp; · &nbsp; ${date}</div>
         </div>
       </article>`;
   }
@@ -276,15 +318,17 @@ function articleCard(article, featured = false) {
 function renderCategories() {
   const categories = [...new Set(articles.map(article => article.category).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b));
-  const allCategories = ["All", ...categories];
+  const allCategories = ["Όλα", ...categories];
+  categoryNav.hidden = categories.length === 0;
 
+  if (!allCategories.includes(activeCategory)) activeCategory = "Όλα";
   categoryList.replaceChildren();
   for (const category of allCategories) {
     const button = document.createElement("button");
     button.className = `category-button${category === activeCategory ? " is-active" : ""}`;
     button.type = "button";
     button.dataset.category = category;
-    button.textContent = category === "All" ? "All dispatches" : category;
+    button.textContent = category === "Όλα" ? "Όλα τα άρθρα" : category;
     button.setAttribute("aria-pressed", String(category === activeCategory));
     button.addEventListener("click", () => {
       activeCategory = category;
@@ -298,9 +342,15 @@ function renderCategories() {
 
 function renderHome() {
   document.title = PUBLICATION_NAME;
-  const visible = articles.filter(article => activeCategory === "All" || article.category === activeCategory);
+  const visible = articles.filter(article => activeCategory === "Όλα" || article.category === activeCategory);
   if (visible.length === 0) {
-    app.innerHTML = `<div class="empty-state">No dispatches have appeared under this heading.</div>`;
+    app.innerHTML = `
+      <section class="empty-edition" aria-labelledby="empty-edition-title">
+        <span class="empty-edition__ornament" aria-hidden="true">✧ &nbsp; ☾ &nbsp; ✧</span>
+        <p class="empty-edition__eyebrow">Μια κενή σελίδα, χίλιες δυνατότητες</p>
+        <h1 id="empty-edition-title">Οι σελίδες ακόμη ονειρεύονται.</h1>
+        <p>Η πρώτη ονειροπόληση δεν έχει ακόμη γραφτεί. Ως τότε, ας απλωθεί η σιωπή.</p>
+      </section>`;
     return;
   }
 
@@ -311,27 +361,27 @@ function renderHome() {
 
   app.innerHTML = `
     <div class="edition-line">
-      <span class="edition-line__left">${activeCategory === "All" ? "The present edition" : escapeHtml(activeCategory)}</span>
-      <span class="edition-line__right">${visible.length} ${visible.length === 1 ? "dispatch" : "dispatches"} · Arranged for the curious</span>
+      <span class="edition-line__left">${activeCategory === "Όλα" ? "Η παρούσα έκδοση" : escapeHtml(activeCategory)}</span>
+      <span class="edition-line__right">${visible.length} ${visible.length === 1 ? "άρθρο" : "άρθρα"} · Για τους ανήσυχους αναγνώστες</span>
     </div>
     <section aria-labelledby="latest-heading">
-      <div class="section-heading"><h2 id="latest-heading">The latest dispatches</h2><span>Matters of note and matters beyond note</span></div>
+      <div class="section-heading"><h2 id="latest-heading">Πρόσφατα άρθρα</h2><span>Ιστορίες από τον ορατό και τον αόρατο κόσμο</span></div>
       <div class="front-page-grid">
         ${articleCard(lead, true)}
         <div class="side-dispatches">
           ${side.length ? side.map(article => `
             <article class="side-dispatch">
-              <span class="article-kicker">${escapeHtml(article.category || "Unclassified")}</span>
-              <h3><a href="#/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title || "Untitled dispatch")}</a></h3>
+              <span class="article-kicker">${escapeHtml(article.category || "Χωρίς κατηγορία")}</span>
+              <h3><a href="#/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title || "Χωρίς τίτλο")}</a></h3>
               <p>${escapeHtml(article.excerpt || "")}</p>
               <div class="article-byline">${escapeHtml(formatDate(article.date))}</div>
-            </article>`).join("") : `<p class="empty-state">More dispatches are expected shortly.</p>`}
+            </article>`).join("") : `<p class="empty-state">Σύντομα θα προστεθούν κι άλλες ιστορίες.</p>`}
         </div>
       </div>
     </section>
     ${archive.length ? `
       <section class="archive-section" aria-labelledby="archive-heading">
-        <div class="section-heading"><h2 id="archive-heading">Further reading</h2><span>From the editor's desk</span></div>
+        <div class="section-heading"><h2 id="archive-heading">Περισσότερες αναγνώσεις</h2><span>Από το συντακτικό γραφείο</span></div>
         <div class="archive-grid">${archive.map(article => articleCard(article)).join("")}</div>
       </section>` : ""}`;
 }
@@ -339,16 +389,16 @@ function renderHome() {
 function renderArticle(slug) {
   const article = articles.find(item => item.slug === slug);
   if (!article) {
-    document.title = `Dispatch unavailable · ${PUBLICATION_NAME}`;
-    app.innerHTML = `<div class="empty-state"><strong>That dispatch is missing.</strong>The archive contains no record under that reference.</div>`;
+    document.title = `Το άρθρο δεν είναι διαθέσιμο · ${PUBLICATION_NAME}`;
+    app.innerHTML = `<div class="empty-state"><strong>Το άρθρο δεν βρέθηκε.</strong>Δεν υπάρχει καταχώριση στο αρχείο με αυτήν τη διεύθυνση.</div>`;
     return;
   }
 
-  const category = escapeHtml(article.category || "Unclassified");
-  const title = escapeHtml(article.title || "Untitled dispatch");
-  document.title = `${article.title || "Untitled dispatch"} · ${PUBLICATION_NAME}`;
+  const category = escapeHtml(article.category || "Χωρίς κατηγορία");
+  const title = escapeHtml(article.title || "Χωρίς τίτλο");
+  document.title = `${article.title || "Χωρίς τίτλο"} · ${PUBLICATION_NAME}`;
   const excerpt = escapeHtml(article.excerpt || "");
-  const author = escapeHtml(article.author || "The Editor");
+  const author = escapeHtml(article.author || "Η Σύνταξη");
   const date = escapeHtml(formatDate(article.date));
   const body = renderMarkdown(article.content, article.url);
 
@@ -357,7 +407,7 @@ function renderArticle(slug) {
   const back = document.createElement("a");
   back.className = "back-link";
   back.href = "#/";
-  back.textContent = "Return to the front page";
+  back.textContent = "Επιστροφή στην αρχική σελίδα";
 
   const header = document.createElement("header");
   header.className = "article-header";
@@ -365,7 +415,7 @@ function renderArticle(slug) {
     <span class="article-kicker">${category}</span>
     <h1>${title}</h1>
     <p class="article-deck">${excerpt}</p>
-    <div class="article-meta"><span>By ${author}</span><span class="article-meta__separator">✦</span><time>${date}</time></div>
+    <div class="article-meta"><span>Συντάκτης: ${author}</span><span class="article-meta__separator">✦</span><time>${date}</time></div>
     <hr class="article-header-rule">`;
 
   const prose = document.createElement("div");
@@ -379,7 +429,7 @@ function renderArticle(slug) {
 
   const footer = document.createElement("div");
   footer.className = "article-footer";
-  footer.textContent = `End of dispatch · ${PUBLICATION_NAME}`;
+  footer.textContent = `Τέλος άρθρου · ${PUBLICATION_NAME}`;
 
   page.append(back, header, prose, endmark, footer);
   app.replaceChildren(page);
@@ -403,8 +453,8 @@ async function initialize() {
     const response = await fetch(INDEX_URL);
     if (!response.ok) throw new Error(`Could not load article index (${response.status}).`);
     const index = await response.json();
-    const paths = Array.isArray(index) ? index : index.articles;
-    if (!Array.isArray(paths)) throw new Error("The article index must contain an 'articles' array.");
+    const paths = Array.isArray(index) ? index : (index["άρθρα"] ?? index.articles);
+    if (!Array.isArray(paths)) throw new Error("Το αρχείο καταλόγου πρέπει να περιέχει έναν πίνακα «άρθρα».");
 
     const loaded = await Promise.all(paths.map(async path => {
       const articleUrl = new URL(path, SITE_ROOT);
@@ -421,7 +471,7 @@ async function initialize() {
     handleRoute();
   } catch (error) {
     console.error(error);
-    app.innerHTML = `<div class="error-state"><strong>The archive could not be opened.</strong>${escapeHtml(error.message)}<br>Check that <code>articles/index.json</code> and the listed Markdown files are published.</div>`;
+    app.innerHTML = `<div class="error-state"><strong>Δεν ήταν δυνατή η φόρτωση της έκδοσης.</strong><p>Ελέγξτε ότι το αρχείο <code>articles/index.json</code> και όλα τα άρθρα που αναφέρονται σε αυτό έχουν δημοσιευτεί.</p></div>`;
   }
 }
 
