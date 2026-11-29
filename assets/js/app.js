@@ -154,6 +154,190 @@ function appendInline(parent, source, markdownUrl) {
   if (cursor < source.length) parent.append(document.createTextNode(source.slice(cursor)));
 }
 
+function isSourcesHeading(value) {
+  const normalized = value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[·:：]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLocaleUpperCase("el-GR");
+
+  return [
+    "ΠΗΓΕΣ",
+    "ΠΗΓΕΣ ΚΑΙ ΑΝΑΦΟΡΕΣ",
+    "ΠΗΓΕΣ ΚΑΙ ΒΙΒΛΙΟΓΡΑΦΙΑ",
+    "ΒΙΒΛΙΟΓΡΑΦΙΑ",
+    "ΒΙΒΛΙΟΓΡΑΦΙΑ ΚΑΙ ΠΗΓΕΣ"
+  ].includes(normalized);
+}
+
+function sourceDomain(value) {
+  try {
+    return new URL(value).hostname.replace(/^www\./i, "");
+  } catch {
+    return "";
+  }
+}
+
+function renderSourceEntry(rawLine, sequence, markdownUrl) {
+  const line = rawLine.replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/, "").trim();
+  if (!line) return null;
+
+  const markdownLinks = [...line.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
+  const source = document.createElement("li");
+  source.className = "article-source";
+
+  const number = document.createElement("span");
+  number.className = "article-source__number";
+  number.setAttribute("aria-hidden", "true");
+  number.textContent = String(sequence).padStart(2, "0");
+
+  const content = document.createElement("div");
+  content.className = "article-source__content";
+
+  const title = document.createElement("p");
+  title.className = "article-source__title";
+
+  const actions = document.createElement("div");
+  actions.className = "article-source__actions";
+
+  const domains = [];
+  let titleText = "";
+
+  if (markdownLinks.length) {
+    const first = markdownLinks[0];
+    titleText = line.slice(0, first.index).replace(/\s*(?:[-–—:·])\s*$/, "").trim();
+    if (!titleText) {
+      titleText = /^https?:\/\//i.test(first[1]) ? "Διαδικτυακή πηγή" : first[1];
+    }
+
+    for (const [linkIndex, match] of markdownLinks.entries()) {
+      const href = safeUrl(match[2], markdownUrl);
+      if (!href) continue;
+
+      const domain = sourceDomain(href);
+      if (domain && !domains.includes(domain)) domains.push(domain);
+
+      const link = document.createElement("a");
+      link.className = "article-source__link";
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = /^https?:\/\//i.test(match[1])
+        ? (markdownLinks.length > 1 ? `Άνοιγμα πηγής ${linkIndex + 1}` : "Άνοιγμα πηγής")
+        : match[1];
+      if (/^https?:\/\//i.test(match[1])) link.setAttribute("aria-label", `Άνοιγμα πηγής: ${titleText}`);
+      actions.append(link);
+    }
+  } else {
+    const rawUrlMatch = line.match(/https?:\/\/[^\s<>]+/i);
+    if (rawUrlMatch) {
+      const rawUrl = rawUrlMatch[0].replace(/[),.;:!?]+$/, "");
+      const href = safeUrl(rawUrl, markdownUrl);
+      titleText = line.slice(0, rawUrlMatch.index).replace(/\s*(?:[-–—:·])\s*$/, "").trim();
+      if (!titleText) titleText = "Διαδικτυακή πηγή";
+
+      if (href) {
+        const domain = sourceDomain(href);
+        if (domain) domains.push(domain);
+        const link = document.createElement("a");
+        link.className = "article-source__link";
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Άνοιγμα πηγής";
+        link.setAttribute("aria-label", `Άνοιγμα πηγής: ${titleText}`);
+        actions.append(link);
+      }
+    } else {
+      titleText = line;
+    }
+  }
+
+  appendInline(title, titleText, markdownUrl);
+  content.append(title);
+
+  if (domains.length || actions.childElementCount) {
+    const meta = document.createElement("div");
+    meta.className = "article-source__meta";
+
+    if (domains.length) {
+      const domain = document.createElement("span");
+      domain.className = "article-source__domain";
+      domain.textContent = domains.join(" · ");
+      meta.append(domain);
+    }
+
+    if (actions.childElementCount) meta.append(actions);
+    content.append(meta);
+  }
+
+  source.append(number, content);
+  return source;
+}
+
+function renderSourcesSection(titleText, lines, startIndex, markdownUrl) {
+  const section = document.createElement("section");
+  section.className = "article-sources";
+  section.setAttribute("aria-labelledby", "article-sources-heading");
+
+  const header = document.createElement("header");
+  header.className = "article-sources__header";
+
+  const ornament = document.createElement("span");
+  ornament.className = "article-sources__ornament";
+  ornament.setAttribute("aria-hidden", "true");
+  ornament.textContent = "✧";
+
+  const headingGroup = document.createElement("div");
+  headingGroup.className = "article-sources__heading-group";
+
+  const eyebrow = document.createElement("span");
+  eyebrow.className = "article-sources__eyebrow";
+  eyebrow.textContent = "ΤΕΚΜΗΡΙΩΣΗ";
+
+  const heading = document.createElement("h2");
+  heading.className = "article-sources__title";
+  heading.id = "article-sources-heading";
+  appendInline(heading, titleText.replace(/[:：]\s*$/, "").trim(), markdownUrl);
+
+  const description = document.createElement("p");
+  description.className = "article-sources__description";
+  description.textContent = "Βιβλιογραφία και διαδικτυακές αναφορές";
+
+  headingGroup.append(eyebrow, heading, description);
+
+  const list = document.createElement("ol");
+  list.className = "article-sources__list";
+
+  let index = startIndex;
+  let sourceCount = 0;
+  while (index < lines.length) {
+    const line = lines[index];
+    if (/^\s{0,3}#{1,6}\s+/.test(line)) break;
+    if (!line.trim() || /^\s{0,3}(?:[-*_]\s*){3,}$/.test(line)) {
+      index++;
+      continue;
+    }
+
+    sourceCount++;
+    const entry = renderSourceEntry(line, sourceCount, markdownUrl);
+    if (entry) list.append(entry);
+    index++;
+  }
+
+  const count = document.createElement("span");
+  count.className = "article-sources__count";
+  count.textContent = `${sourceCount} ${sourceCount === 1 ? "ΑΝΑΦΟΡΑ" : "ΑΝΑΦΟΡΕΣ"}`;
+
+  header.append(ornament, headingGroup, count);
+  section.append(header);
+  if (list.childElementCount) section.append(list);
+
+  return { element: section, nextIndex: index };
+}
+
 function renderMarkdown(markdown, markdownUrl) {
   const fragment = document.createDocumentFragment();
   const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
@@ -173,6 +357,13 @@ function renderMarkdown(markdown, markdownUrl) {
     if (!line.trim()) { index++; continue; }
 
     const heading = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
+    if (heading && isSourcesHeading(heading[2])) {
+      const sources = renderSourcesSection(heading[2], lines, index + 1, markdownUrl);
+      fragment.append(sources.element);
+      index = sources.nextIndex;
+      continue;
+    }
+
     if (heading) {
       const element = document.createElement(`h${heading[1].length}`);
       appendInline(element, heading[2], markdownUrl);

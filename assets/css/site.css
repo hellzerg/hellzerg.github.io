@@ -1468,3 +1468,225 @@ body::after {
   .article-figure img { max-height: 310px; padding: 4px; }
   .article-figure figcaption { margin-top: 7px; font-size: .75rem; }
 }
+
+/* Ονειροπόλος — επιμελημένη παρουσίαση πηγών και βιβλιογραφικών αναφορών. */
+.article-sources {
+  position: relative;
+  margin: clamp(3rem, 7vw, 5rem) 0 1.5rem;
+  padding: clamp(1.15rem, 3.2vw, 2rem);
+  overflow: hidden;
+  border: 1px solid var(--rule-light);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--dream-glow) 58%, transparent), transparent 48%),
+    color-mix(in srgb, var(--dream-card) 82%, var(--paper-light));
+  box-shadow:
+    0 14px 36px color-mix(in srgb, var(--dream-shadow) 52%, transparent),
+    inset 0 0 0 4px color-mix(in srgb, var(--paper-light) 25%, transparent);
+}
+
+.article-sources::before {
+  position: absolute;
+  top: 0;
+  left: clamp(1.15rem, 3.2vw, 2rem);
+  width: 76px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--dream-gold), transparent);
+  content: "";
+}
+
+.article-sources__header {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 17px;
+  border-bottom: 3px double var(--rule-light);
+}
+
+.article-sources__ornament {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--dream-gold) 52%, var(--rule-light));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dream-gold) 10%, transparent);
+  color: var(--dream-gold);
+  font-size: 1.35rem;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dream-gold) 6%, transparent);
+}
+
+.article-sources__heading-group { min-width: 0; }
+
+.article-sources__eyebrow {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--ink-faint);
+  font: 700 .57rem/1.2 var(--sans);
+  letter-spacing: .19em;
+}
+
+.article-prose .article-sources__title {
+  margin: 0 !important;
+  color: var(--ink) !important;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.8vw, 1.85rem) !important;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+
+.article-sources__description {
+  margin: 4px 0 0 !important;
+  color: var(--ink-faint);
+  font-size: .82rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.article-sources__count {
+  align-self: center;
+  padding: 6px 9px;
+  border: 1px solid var(--rule-light);
+  border-radius: 999px;
+  color: var(--ink-faint);
+  font: 700 .53rem/1 var(--sans);
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+.article-sources__list {
+  display: grid;
+  gap: 7px;
+  margin: 0 !important;
+  padding: 14px 0 0 !important;
+  list-style: none;
+  counter-reset: source-entry;
+}
+
+.article-sources .article-source {
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 13px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--paper-light) 27%, transparent);
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.article-source__number {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid var(--rule-light);
+  border-radius: 8px;
+  color: var(--dream-gold);
+  font: 700 .65rem/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.article-source__content { min-width: 0; }
+
+.article-prose .article-source__title {
+  margin: 1px 0 7px !important;
+  color: var(--ink) !important;
+  font-size: .98rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.article-source__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.article-source__domain {
+  color: var(--ink-faint);
+  font: .69rem/1.4 var(--sans);
+  letter-spacing: .025em;
+  overflow-wrap: anywhere;
+}
+
+.article-source__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.article-prose .article-source__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 29px;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--dream-gold) 42%, var(--rule-light));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dream-gold) 9%, transparent);
+  color: var(--oxblood-dark);
+  font: 700 .68rem/1.2 var(--sans);
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.article-prose .article-source__link::after {
+  content: "↗";
+  font-size: .78rem;
+  line-height: 1;
+}
+
+.article-prose .article-source__link:hover {
+  border-color: var(--dream-gold);
+  background: color-mix(in srgb, var(--dream-gold) 18%, transparent);
+  color: var(--oxblood);
+}
+
+.article-sources :focus-visible {
+  outline: 2px solid var(--dream-gold);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .article-sources .article-source:hover {
+    transform: translateX(3px);
+    border-color: var(--rule-light);
+    background: color-mix(in srgb, var(--paper-light) 43%, transparent);
+  }
+}
+
+@media (max-width: 620px) {
+  .article-sources {
+    margin-top: 2.8rem;
+    padding: 15px 12px 13px;
+    border-radius: 14px;
+  }
+
+  .article-sources__header {
+    grid-template-columns: 37px minmax(0, 1fr);
+    gap: 10px;
+    padding-bottom: 13px;
+  }
+
+  .article-sources__ornament { width: 36px; height: 36px; font-size: 1.12rem; }
+  .article-sources__count { grid-column: 2; justify-self: start; margin-top: -3px; }
+  .article-sources__list { gap: 6px; padding-top: 10px !important; }
+  .article-sources .article-source { grid-template-columns: 27px minmax(0, 1fr); gap: 9px; padding: 10px 8px; }
+  .article-source__number { width: 26px; height: 26px; font-size: .6rem; }
+  .article-prose .article-source__title { font-size: .93rem; }
+  .article-source__meta { align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-sources .article-source,
+  .article-prose .article-source__link { transition: none !important; }
+  .article-sources .article-source:hover { transform: none !important; }
+}
