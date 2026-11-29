@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">The Blackwater lighthouse</title><desc id="desc">A Victorian lighthouse stands above a dark, restless sea beneath a cloudy moon.</desc>
+  <rect width="1200" height="620" fill="#d9cfb8"/>
+  <circle cx="930" cy="142" r="72" fill="#eee5d2" stroke="#40392f" stroke-width="3"/>
+  <g fill="none" stroke="#6e6558" stroke-width="2" opacity=".55">
+    <path d="M0 125 Q160 70 320 118 T640 110 T960 95 T1200 112"/><path d="M0 151 Q140 96 310 141 T630 139 T950 120 T1200 145"/>
+    <path d="M0 190 Q190 147 360 180 T700 171 T1030 178 T1200 164"/>
+  </g>
+  <path d="M0 432 L160 350 280 377 390 315 500 350 610 270 715 320 810 255 930 330 1050 277 1200 354 V620 H0Z" fill="#756b5a"/>
+  <path d="M0 486 Q140 452 280 481 T560 475 T840 490 T1120 468 T1200 476 V620 H0Z" fill="#4b4d45"/>
+  <g fill="none" stroke="#d5c9b0" stroke-width="3" opacity=".55">
+    <path d="M0 515 Q115 489 225 514 T455 510 T690 515 T920 503 T1200 512"/>
+    <path d="M0 553 Q130 530 260 553 T520 551 T780 550 T1040 543 T1200 551"/>
+    <path d="M60 588 Q180 572 300 589 T540 586 T780 590 T1020 580 T1200 588"/>
+  </g>
+  <path d="M460 620 L515 257 L691 257 L750 620Z" fill="#e9dfc9" stroke="#302b24" stroke-width="7"/>
+  <path d="M515 257 L541 211 H665 L691 257Z" fill="#413a30" stroke="#302b24" stroke-width="6"/>
+  <rect x="532" y="170" width="148" height="48" fill="#453e33" stroke="#29251f" stroke-width="5"/>
+  <path d="M520 170 L548 143 H664 L692 170Z" fill="#6b302f" stroke="#29251f" stroke-width="5"/>
+  <path d="M551 142 L606 108 L661 142Z" fill="#39342c" stroke="#29251f" stroke-width="5"/>
+  <rect x="567" y="179" width="75" height="30" fill="#e8d9ae" stroke="#29251f" stroke-width="4"/>
+  <path d="M605 180 L605 209" stroke="#29251f" stroke-width="4"/>
+  <path d="M490 360 H720 M480 438 H733 M470 520 H744" stroke="#50483b" stroke-width="5"/>
+  <path d="M534 275 V312 M682 275 V312 M512 380 V410 M704 380 V410 M500 458 V493 M716 458 V493" stroke="#4b4438" stroke-width="8"/>
+  <path d="M526 257 L681 257" stroke="#302b24" stroke-width="8"/>
+  <path d="M680 192 L1000 112 L1000 255 L680 204Z" fill="#e8d9ae" opacity=".2"/>
+  <path d="M535 190 L180 95 L180 265 L535 204Z" fill="#e8d9ae" opacity=".13"/>
+  <g fill="none" stroke="#29251f" stroke-width="4" opacity=".85"><path d="M170 620 Q190 550 240 510 Q265 483 290 470"/><path d="M210 620 Q225 560 275 530"/><path d="M950 620 Q930 555 900 520 Q875 490 850 478"/></g>
+  <g fill="#29251f"><path d="M247 510 q-25 -26 -44 -17 q18 25 44 17Z"/><path d="M268 535 q18 -29 43 -28 q-10 30 -43 28Z"/><path d="M902 521 q-20 -29 -45 -25 q13 29 45 25Z"/></g>
+  <rect x="14" y="14" width="1172" height="592" fill="none" stroke="#40392f" stroke-width="2" opacity=".7"/>
+  <rect x="23" y="23" width="1154" height="574" fill="none" stroke="#40392f" stroke-width="1" opacity=".45"/>
+</svg>

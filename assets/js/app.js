@@ -1,0 +1,425 @@
+const SITE_ROOT = new URL("../../", import.meta.url);
+const INDEX_URL = new URL("articles/index.json", SITE_ROOT);
+const app = document.querySelector("#app");
+const categoryList = document.querySelector("#category-list");
+const publicationDate = document.querySelector("#publication-date");
+
+let articles = [];
+let activeCategory = "All";
+
+publicationDate.textContent = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit",
+  month: "long",
+  year: "numeric"
+}).format(new Date()).toUpperCase();
+
+function escapeHtml(value = "") {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+
+function parseFrontmatter(markdown) {
+  const normalized = markdown.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  if (!normalized.startsWith("---\n")) {
+    return { metadata: {}, content: normalized };
+  }
+
+  const end = normalized.indexOf("\n---\n", 4);
+  if (end === -1) return { metadata: {}, content: normalized };
+
+  const metadata = {};
+  for (const line of normalized.slice(4, end).split("\n")) {
+    const separator = line.indexOf(":");
+    if (separator < 1) continue;
+    const key = line.slice(0, separator).trim();
+    let value = line.slice(separator + 1).trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    } else if (value === "true") {
+      value = true;
+    } else if (value === "false") {
+      value = false;
+    }
+    metadata[key] = value;
+  }
+
+  return { metadata, content: normalized.slice(end + 5).trim() };
+}
+
+function safeUrl(value, baseUrl, allowMailto = false) {
+  try {
+    const url = new URL(value, baseUrl);
+    const allowed = ["http:", "https:"];
+    if (allowMailto) allowed.push("mailto:");
+    return allowed.includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function appendInline(parent, source, markdownUrl) {
+  const tokenPattern = /(!\[([^\]]*)\]\(([^\s)]+)(?:\s+"([^"]*)")?\))|(\[([^\]]+)\]\(([^\s)]+)(?:\s+"([^"]*)")?\))|(\*\*([^*]+)\*\*)|(__([^_]+)__)|(\*([^*]+)\*)|(_([^_]+)_)|(`([^`]+)`)/g;
+  let cursor = 0;
+  let match;
+
+  while ((match = tokenPattern.exec(source)) !== null) {
+    if (match.index > cursor) parent.append(document.createTextNode(source.slice(cursor, match.index)));
+
+    if (match[1]) {
+      const imageUrl = safeUrl(match[3], markdownUrl);
+      if (imageUrl) {
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = match[2];
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.className = "inline-image";
+        if (match[4]) image.title = match[4];
+        parent.append(image);
+      } else {
+        parent.append(document.createTextNode(match[0]));
+      }
+    } else if (match[5]) {
+      const href = safeUrl(match[7], markdownUrl, true);
+      if (href) {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = match[6];
+        if (/^https?:/i.test(href)) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+        if (match[8]) link.title = match[8];
+        parent.append(link);
+      } else {
+        parent.append(document.createTextNode(match[0]));
+      }
+    } else if (match[9] || match[11] || match[13] || match[15]) {
+      const element = document.createElement(match[9] || match[11] ? "strong" : "em");
+      element.textContent = match[10] || match[12] || match[14] || match[16];
+      parent.append(element);
+    } else if (match[17]) {
+      const code = document.createElement("code");
+      code.textContent = match[18];
+      parent.append(code);
+    }
+
+    cursor = tokenPattern.lastIndex;
+  }
+
+  if (cursor < source.length) parent.append(document.createTextNode(source.slice(cursor)));
+}
+
+function renderMarkdown(markdown, markdownUrl) {
+  const fragment = document.createDocumentFragment();
+  const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
+  let index = 0;
+
+  const isBlockStart = line =>
+    /^\s{0,3}(#{1,6})\s+/.test(line) ||
+    /^\s{0,3}(!\[[^\]]*\]\([^)]*\))\s*$/.test(line) ||
+    /^\s{0,3}(?:[-*_]\s*){3,}$/.test(line) ||
+    /^\s{0,3}>/.test(line) ||
+    /^\s{0,3}[-*+]\s+/.test(line) ||
+    /^\s{0,3}\d+\.\s+/.test(line) ||
+    /^\s{0,3}```/.test(line);
+
+  while (index < lines.length) {
+    const line = lines[index];
+    if (!line.trim()) { index++; continue; }
+
+    const heading = line.match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
+    if (heading) {
+      const element = document.createElement(`h${heading[1].length}`);
+      appendInline(element, heading[2], markdownUrl);
+      fragment.append(element);
+      index++;
+      continue;
+    }
+
+    const imageLine = line.match(/^\s{0,3}!\[([^\]]*)\]\(([^\s)]+)(?:\s+"([^"]*)")?\)\s*$/);
+    if (imageLine) {
+      const imageUrl = safeUrl(imageLine[2], markdownUrl);
+      if (imageUrl) {
+        const figure = document.createElement("figure");
+        figure.className = "article-figure";
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = imageLine[1];
+        image.loading = "lazy";
+        image.decoding = "async";
+        figure.append(image);
+        const captionText = imageLine[3] || imageLine[1];
+        if (captionText) {
+          const caption = document.createElement("figcaption");
+          caption.textContent = captionText;
+          figure.append(caption);
+        }
+        fragment.append(figure);
+      }
+      index++;
+      continue;
+    }
+
+    if (/^\s{0,3}(?:[-*_]\s*){3,}$/.test(line)) {
+      fragment.append(document.createElement("hr"));
+      index++;
+      continue;
+    }
+
+    if (/^\s{0,3}```/.test(line)) {
+      const codeLines = [];
+      index++;
+      while (index < lines.length && !/^\s{0,3}```/.test(lines[index])) codeLines.push(lines[index++]);
+      if (index < lines.length) index++;
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      code.textContent = codeLines.join("\n");
+      pre.append(code);
+      fragment.append(pre);
+      continue;
+    }
+
+    if (/^\s{0,3}>/.test(line)) {
+      const quoteLines = [];
+      while (index < lines.length && /^\s{0,3}>/.test(lines[index])) {
+        quoteLines.push(lines[index].replace(/^\s{0,3}> ?/, ""));
+        index++;
+      }
+      const quote = document.createElement("blockquote");
+      const paragraph = document.createElement("p");
+      appendInline(paragraph, quoteLines.join(" "), markdownUrl);
+      quote.append(paragraph);
+      fragment.append(quote);
+      continue;
+    }
+
+    const unordered = line.match(/^\s{0,3}([-*+])\s+/);
+    const ordered = line.match(/^\s{0,3}\d+\.\s+/);
+    if (unordered || ordered) {
+      const list = document.createElement(ordered ? "ol" : "ul");
+      const pattern = ordered ? /^\s{0,3}\d+\.\s+(.+)$/ : /^\s{0,3}[-*+]\s+(.+)$/;
+      while (index < lines.length) {
+        const itemMatch = lines[index].match(pattern);
+        if (!itemMatch) break;
+        const item = document.createElement("li");
+        appendInline(item, itemMatch[1], markdownUrl);
+        list.append(item);
+        index++;
+      }
+      fragment.append(list);
+      continue;
+    }
+
+    const paragraphLines = [line.trim()];
+    index++;
+    while (index < lines.length && lines[index].trim() && !isBlockStart(lines[index])) {
+      paragraphLines.push(lines[index].trim());
+      index++;
+    }
+    const paragraph = document.createElement("p");
+    appendInline(paragraph, paragraphLines.join(" "), markdownUrl);
+    fragment.append(paragraph);
+  }
+
+  return fragment;
+}
+
+function formatDate(value) {
+  if (!value) return "Undated";
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(date);
+}
+
+function articleImage(article) {
+  if (!article.cover) return null;
+  return safeUrl(article.cover, article.url);
+}
+
+function articleCard(article, featured = false) {
+  const imageUrl = articleImage(article);
+  const articleHref = `#/article/${encodeURIComponent(article.slug)}`;
+  const articleTitle = escapeHtml(article.title || "Untitled dispatch");
+  const category = escapeHtml(article.category || "Unclassified");
+  const excerpt = escapeHtml(article.excerpt || "");
+  const author = escapeHtml(article.author || "The Editor");
+  const date = escapeHtml(formatDate(article.date));
+
+  if (featured) {
+    return `
+      <article class="lead-story">
+        ${imageUrl ? `<a class="lead-story__image-link" href="${articleHref}" tabindex="-1" aria-hidden="true"><img class="lead-story__image" src="${imageUrl}" alt="" loading="lazy"></a>` : ""}
+        <div class="lead-story__content">
+          <span class="article-kicker">${category}</span>
+          <h3><a href="${articleHref}">${articleTitle}</a></h3>
+          <p class="story-excerpt">${excerpt}</p>
+          <div class="article-byline">By ${author} &nbsp; · &nbsp; ${date}</div>
+        </div>
+      </article>`;
+  }
+
+  return `
+    <article class="story-card">
+      ${imageUrl ? `<a class="story-card__image-link" href="${articleHref}" tabindex="-1" aria-hidden="true"><img class="story-card__image" src="${imageUrl}" alt="" loading="lazy"></a>` : ""}
+      <div class="story-card__body">
+        <span class="article-kicker">${category}</span>
+        <h3><a href="${articleHref}">${articleTitle}</a></h3>
+        <p>${excerpt}</p>
+        <div class="article-byline">${date} &nbsp; · &nbsp; ${author}</div>
+      </div>
+    </article>`;
+}
+
+function renderCategories() {
+  const categories = [...new Set(articles.map(article => article.category).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b));
+  const allCategories = ["All", ...categories];
+
+  categoryList.replaceChildren();
+  for (const category of allCategories) {
+    const button = document.createElement("button");
+    button.className = `category-button${category === activeCategory ? " is-active" : ""}`;
+    button.type = "button";
+    button.dataset.category = category;
+    button.textContent = category === "All" ? "All dispatches" : category;
+    button.setAttribute("aria-pressed", String(category === activeCategory));
+    button.addEventListener("click", () => {
+      activeCategory = category;
+      history.replaceState(null, "", "#/");
+      renderCategories();
+      renderHome();
+    });
+    categoryList.append(button);
+  }
+}
+
+function renderHome() {
+  const visible = articles.filter(article => activeCategory === "All" || article.category === activeCategory);
+  if (visible.length === 0) {
+    app.innerHTML = `<div class="empty-state">No dispatches have appeared under this heading.</div>`;
+    return;
+  }
+
+  const lead = visible.find(article => article.featured) || visible[0];
+  const remaining = visible.filter(article => article !== lead);
+  const side = remaining.slice(0, 2);
+  const archive = remaining.slice(2);
+
+  app.innerHTML = `
+    <div class="edition-line">
+      <span class="edition-line__left">${activeCategory === "All" ? "The present edition" : escapeHtml(activeCategory)}</span>
+      <span class="edition-line__right">${visible.length} ${visible.length === 1 ? "dispatch" : "dispatches"} · Arranged for the curious</span>
+    </div>
+    <section aria-labelledby="latest-heading">
+      <div class="section-heading"><h2 id="latest-heading">The latest dispatches</h2><span>Matters of note and matters beyond note</span></div>
+      <div class="front-page-grid">
+        ${articleCard(lead, true)}
+        <div class="side-dispatches">
+          ${side.length ? side.map(article => `
+            <article class="side-dispatch">
+              <span class="article-kicker">${escapeHtml(article.category || "Unclassified")}</span>
+              <h3><a href="#/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title || "Untitled dispatch")}</a></h3>
+              <p>${escapeHtml(article.excerpt || "")}</p>
+              <div class="article-byline">${escapeHtml(formatDate(article.date))}</div>
+            </article>`).join("") : `<p class="empty-state">More dispatches are expected shortly.</p>`}
+        </div>
+      </div>
+    </section>
+    ${archive.length ? `
+      <section class="archive-section" aria-labelledby="archive-heading">
+        <div class="section-heading"><h2 id="archive-heading">Further reading</h2><span>From the editor's desk</span></div>
+        <div class="archive-grid">${archive.map(article => articleCard(article)).join("")}</div>
+      </section>` : ""}`;
+}
+
+function renderArticle(slug) {
+  const article = articles.find(item => item.slug === slug);
+  if (!article) {
+    app.innerHTML = `<div class="empty-state"><strong>That dispatch is missing.</strong>The archive contains no record under that reference.</div>`;
+    return;
+  }
+
+  const category = escapeHtml(article.category || "Unclassified");
+  const title = escapeHtml(article.title || "Untitled dispatch");
+  const excerpt = escapeHtml(article.excerpt || "");
+  const author = escapeHtml(article.author || "The Editor");
+  const date = escapeHtml(formatDate(article.date));
+  const body = renderMarkdown(article.content, article.url);
+
+  const page = document.createElement("article");
+  page.className = "article-page";
+  const back = document.createElement("a");
+  back.className = "back-link";
+  back.href = "#/";
+  back.textContent = "Return to the front page";
+
+  const header = document.createElement("header");
+  header.className = "article-header";
+  header.innerHTML = `
+    <span class="article-kicker">${category}</span>
+    <h1>${title}</h1>
+    <p class="article-deck">${excerpt}</p>
+    <div class="article-meta"><span>By ${author}</span><span class="article-meta__separator">✦</span><time>${date}</time></div>
+    <hr class="article-header-rule">`;
+
+  const prose = document.createElement("div");
+  prose.className = "article-prose";
+  prose.append(body);
+
+  const endmark = document.createElement("div");
+  endmark.className = "article-endmark";
+  endmark.setAttribute("aria-hidden", "true");
+  endmark.textContent = "✦  ✧  ✦";
+
+  const footer = document.createElement("div");
+  footer.className = "article-footer";
+  footer.textContent = "End of dispatch · The Nocturne Gazette";
+
+  page.append(back, header, prose, endmark, footer);
+  app.replaceChildren(page);
+  app.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function handleRoute() {
+  const match = window.location.hash.match(/^#\/article\/([^/?#]+)/);
+  if (match) {
+    let slug;
+    try { slug = decodeURIComponent(match[1]); } catch { slug = match[1]; }
+    renderArticle(slug);
+  } else {
+    renderHome();
+  }
+}
+
+async function initialize() {
+  try {
+    const response = await fetch(INDEX_URL);
+    if (!response.ok) throw new Error(`Could not load article index (${response.status}).`);
+    const index = await response.json();
+    const paths = Array.isArray(index) ? index : index.articles;
+    if (!Array.isArray(paths)) throw new Error("The article index must contain an 'articles' array.");
+
+    const loaded = await Promise.all(paths.map(async path => {
+      const articleUrl = new URL(path, SITE_ROOT);
+      const articleResponse = await fetch(articleUrl);
+      if (!articleResponse.ok) throw new Error(`Could not load ${path} (${articleResponse.status}).`);
+      const markdown = await articleResponse.text();
+      const { metadata, content } = parseFrontmatter(markdown);
+      const slug = String(metadata.slug || path.split("/").pop().replace(/\.md$/i, ""));
+      return { ...metadata, slug, content, url: articleUrl };
+    }));
+
+    articles = loaded.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    renderCategories();
+    handleRoute();
+  } catch (error) {
+    console.error(error);
+    app.innerHTML = `<div class="error-state"><strong>The archive could not be opened.</strong>${escapeHtml(error.message)}<br>Check that <code>articles/index.json</code> and the listed Markdown files are published.</div>`;
+  }
+}
+
+window.addEventListener("hashchange", handleRoute);
+initialize();

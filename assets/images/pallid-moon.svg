@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">The pallid moon and its halo</title><desc id="desc">An engraved full moon sits within a broad, faint celestial halo.</desc>
+  <rect width="1200" height="560" fill="#d8cdb5"/>
+  <g fill="none" stroke="#746a58" opacity=".65">
+    <circle cx="610" cy="270" r="220" stroke-width="2"/><circle cx="610" cy="270" r="195" stroke-width="1.5"/><circle cx="610" cy="270" r="170" stroke-width="1" stroke-dasharray="3 7"/>
+    <path d="M610 20 V520 M360 270 H860 M433 93 L787 447 M787 93 L433 447" stroke-width="1" opacity=".6"/>
+  </g>
+  <circle cx="610" cy="270" r="123" fill="#eee4cf" stroke="#342f28" stroke-width="5"/>
+  <g fill="none" stroke="#887d68" stroke-width="3" opacity=".7">
+    <path d="M530 190 q34 -26 58 5 q17 22 -6 46 q-17 19 -43 6 q-25 -13 -9 -57Z"/>
+    <path d="M662 205 q39 -5 43 33 q4 35 -31 46 q-35 11 -44 -21 q-10 -38 32 -58Z"/>
+    <path d="M574 320 q39 -23 58 13 q14 28 -12 47 q-31 22 -56 -6 q-19 -25 10 -54Z"/>
+    <path d="M482 258 q22 -19 40 1 q13 17 -2 31 q-19 18 -38 -1 q-15 -15 0 -31Z"/>
+    <path d="M693 315 q20 -18 38 -1 q16 17 2 34 q-17 20 -36 2 q-18 -16 -4 -35Z"/>
+    <path d="M565 143 q30 -18 60 0 M640 387 q-28 17 -58 2"/>
+  </g>
+  <g fill="#39342c"><circle cx="210" cy="118" r="3"/><circle cx="310" cy="405" r="3"/><circle cx="950" cy="140" r="3"/><circle cx="1000" cy="375" r="3"/><circle cx="870" cy="470" r="2"/><circle cx="190" cy="300" r="2"/><circle cx="760" cy="60" r="2"/><circle cx="420" cy="55" r="2"/><circle cx="1050" cy="260" r="2"/></g>
+  <g stroke="#40392f" stroke-width="2" opacity=".8"><path d="M610 22 l-8 17 h16Z" fill="#40392f"/><path d="M610 518 l-8 -17 h16Z" fill="#40392f"/><path d="M362 270 l17 -8 v16Z" fill="#40392f"/><path d="M858 270 l-17 -8 v16Z" fill="#40392f"/></g>
+  <g fill="none" stroke="#625849" stroke-width="1.5" opacity=".65"><path d="M0 485 Q180 465 360 485 T720 480 T1080 482 T1200 475"/><path d="M0 515 Q200 500 400 515 T800 510 T1200 511"/></g>
+  <rect x="14" y="14" width="1172" height="532" fill="none" stroke="#40392f" stroke-width="2" opacity=".7"/>
+</svg>
