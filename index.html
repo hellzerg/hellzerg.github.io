@@ -6,8 +6,18 @@
   <meta name="theme-color" content="#fbf4f1">
   <script>
     (() => {
-      const hour = new Date().getHours();
-      document.documentElement.dataset.theme = hour >= 7 && hour < 19 ? "day" : "night";
+      let theme = "day";
+      try {
+        theme = localStorage.getItem("oneiropolos-theme") === "night" ? "night" : "day";
+      } catch {
+        // Η ημερήσια όψη παραμένει η ασφαλής προεπιλογή αν η αποθήκευση δεν είναι διαθέσιμη.
+      }
+
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute(
+        "content",
+        theme === "night" ? "#1d2037" : "#fbf4f1"
+      );
     })();
   </script>
   <meta name="description" content="Ονειροπόλος — ιστορίες από τα σύνορα του ύπνου, της φαντασίας και του ανεξήγητου.">
@@ -16,9 +26,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/sigil.svg">
   <meta property="og:title" content="Ονειροπόλος">
   <meta property="og:description" content="Ένα μικρό έντυπο στα σύνορα της εγρήγορσης και του ονείρου.">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/masthead-globe.css?v=1">
-  <script type="module" src="assets/js/app.js"></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261129-manual-theme-1">
+  <link rel="stylesheet" href="assets/css/masthead-globe.css?v=2">
+  <script type="module" src="assets/js/app.js?v=20261129-manual-theme-1"></script>
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -26,7 +36,24 @@
     <header class="masthead">
       <div class="masthead-rule masthead-rule--top">
         <span id="publication-date"></span>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Νυχτερινή όψη"
+          title="Εναλλαγή ημερήσιας και νυχτερινής όψης"
+        >
+          <span class="theme-toggle__track" aria-hidden="true">
+            <span class="theme-toggle__sun">☼</span>
+            <span class="theme-toggle__moon">☾</span>
+            <span class="theme-toggle__thumb"></span>
+          </span>
+          <span class="theme-toggle__label">Νυχτερινή όψη</span>
+        </button>
       </div>
+
       <a class="masthead-title" href="#/" aria-label="Ονειροπόλος — Αρχική σελίδα">
         <span class="masthead-title__name">Ονειροπόλος</span>
       </a>
@@ -35,6 +62,7 @@
         <span class="masthead-ornament" aria-hidden="true">✧ &nbsp; ☾ &nbsp; ✧</span>
       </div>
     </header>
+
     <nav class="category-nav" aria-label="Κατηγορίες άρθρων" hidden>
       <div class="category-nav__label">Περιήγηση ανά θεματική</div>
       <div id="category-list" class="category-list"></div>
@@ -43,6 +71,7 @@
     <main id="app" class="main-content" tabindex="-1">
       <div class="loading-state">Οι σελίδες μαζεύουν ακόμη τα όνειρά τους…</div>
     </main>
+
     <footer class="site-footer">
       <div class="site-footer__rule" aria-hidden="true"></div>
       <p class="site-footer__name">Ονειροπόλος</p>

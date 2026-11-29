@@ -11,32 +11,37 @@ const WEBP_IMAGE_PATHS = new Set(["assets/images/apokryfos-symvolismos-lambda/Ca
 
 let articles = [];
 let activeCategory = "Όλα";
-let themeTimer;
 
-function applyLocalTimeTheme() {
-  const now = new Date();
-  const hour = now.getHours();
-  const theme = hour >= 7 && hour < 19 ? "day" : "night";
-  document.documentElement.dataset.theme = theme;
-  themeColor?.setAttribute("content", theme === "day" ? "#fbf4f1" : "#1d2037");
+const themeToggle = document.querySelector("#theme-toggle");
+const THEME_STORAGE_KEY = "oneiropolos-theme";
 
-  // Schedule the next change at 07:00 or 19:00 in the visitor's local time zone.
-  const nextChange = new Date(now);
-  if (hour >= 19 || hour < 7) {
-    nextChange.setHours(7, 0, 0, 0);
-    if (nextChange <= now) nextChange.setDate(nextChange.getDate() + 1);
-  } else {
-    nextChange.setHours(19, 0, 0, 0);
+function getSavedTheme() {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === "night" ? "night" : "day";
+  } catch {
+    return "day";
   }
-
-  window.clearTimeout(themeTimer);
-  themeTimer = window.setTimeout(applyLocalTimeTheme, Math.max(1000, nextChange.getTime() - now.getTime() + 50));
 }
 
-applyLocalTimeTheme();
-window.addEventListener("focus", applyLocalTimeTheme);
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) applyLocalTimeTheme();
+function applyTheme(theme, persist = false) {
+  const selectedTheme = theme === "night" ? "night" : "day";
+  document.documentElement.dataset.theme = selectedTheme;
+  themeColor?.setAttribute("content", selectedTheme === "night" ? "#1d2037" : "#fbf4f1");
+  themeToggle?.setAttribute("aria-checked", String(selectedTheme === "night"));
+
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, selectedTheme);
+    } catch {
+      // Η εναλλαγή παραμένει λειτουργική και χωρίς διαθέσιμο localStorage.
+    }
+  }
+}
+
+applyTheme(getSavedTheme());
+themeToggle?.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "night" ? "day" : "night";
+  applyTheme(nextTheme, true);
 });
 
 publicationDate.textContent = new Intl.DateTimeFormat("el-GR", {
