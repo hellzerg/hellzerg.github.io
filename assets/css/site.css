@@ -2119,3 +2119,43 @@ html[data-theme="night"] .masthead::after {
     transition: none !important;
   }
 }
+
+
+/* Ονειροπόλος — διακριτικό ολογραφικό υπόβαθρο πλανήτη Ουρανού. */
+:root[data-theme="day"] {
+  --uranus-watermark: url("../images/uranus-holo-solar.webp");
+}
+
+:root[data-theme="night"] {
+  --uranus-watermark: url("../images/uranus-holo-lunar.webp");
+}
+
+.site-shell {
+  background-image:
+    var(--uranus-watermark),
+    linear-gradient(90deg, rgba(132, 112, 149, .035), transparent 5%, transparent 95%, rgba(132, 112, 149, .035));
+  background-repeat: no-repeat, no-repeat;
+  background-size: min(610px, 49vw) auto, 100% 100%;
+  background-position: right -142px center, center;
+}
+
+/* Η κεντρική εικόνα της πρώτης προβεβλημένης μελέτης είναι πιο συμπαγής. */
+.lead-story__image-link {
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+@media (max-width: 620px) {
+  .site-shell {
+    background-size: min(390px, 88vw) auto, 100% 100%;
+    background-position: right -150px 58%, center;
+  }
+
+  .lead-story__image-link {
+    width: min(100%, 480px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell { transition: none !important; }
+}
