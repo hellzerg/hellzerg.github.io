@@ -16,7 +16,7 @@ function applyLocalTimeTheme() {
   const hour = now.getHours();
   const theme = hour >= 7 && hour < 19 ? "day" : "night";
   document.documentElement.dataset.theme = theme;
-  themeColor?.setAttribute("content", theme === "day" ? "#f3edf1" : "#191d31");
+  themeColor?.setAttribute("content", theme === "day" ? "#fbf4f1" : "#1d2037");
 
   // Schedule the next change at 07:00 or 19:00 in the visitor's local time zone.
   const nextChange = new Date(now);
@@ -346,10 +346,11 @@ function renderHome() {
   if (visible.length === 0) {
     app.innerHTML = `
       <section class="empty-edition" aria-labelledby="empty-edition-title">
-        <span class="empty-edition__ornament" aria-hidden="true">✧ &nbsp; ☾ &nbsp; ✧</span>
-        <p class="empty-edition__eyebrow">Μια κενή σελίδα, χίλιες δυνατότητες</p>
-        <h1 id="empty-edition-title">Οι σελίδες ακόμη ονειρεύονται.</h1>
-        <p>Η πρώτη ονειροπόληση δεν έχει ακόμη γραφτεί. Ως τότε, ας απλωθεί η σιωπή.</p>
+        <span class="empty-edition__ornament" aria-hidden="true">☾</span>
+        <p class="empty-edition__eyebrow">${new Date().getHours() >= 7 && new Date().getHours() < 19 ? "Καλημέρα, ονειροπόλε." : "Καλησπέρα, ονειροπόλε."}</p>
+        <h1 id="empty-edition-title">Κάπου εδώ αρχίζουν τα όνειρα.</h1>
+        <p>Οι σελίδες είναι ακόμη λευκές· περιμένουν την πρώτη ιστορία να τις ξυπνήσει.</p>
+        <span class="empty-edition__signature">Πάρε τον χρόνο σου. Οι καλές ιστορίες δεν βιάζονται.</span>
       </section>`;
     return;
   }
@@ -362,7 +363,7 @@ function renderHome() {
   app.innerHTML = `
     <div class="edition-line">
       <span class="edition-line__left">${activeCategory === "Όλα" ? "Η παρούσα έκδοση" : escapeHtml(activeCategory)}</span>
-      <span class="edition-line__right">${visible.length} ${visible.length === 1 ? "άρθρο" : "άρθρα"} · Για τους ανήσυχους αναγνώστες</span>
+      <span class="edition-line__right">${visible.length} ${visible.length === 1 ? "άρθρο" : "άρθρα"} · Για όσους αγαπούν να χάνονται στις ιστορίες</span>
     </div>
     <section aria-labelledby="latest-heading">
       <div class="section-heading"><h2 id="latest-heading">Πρόσφατα άρθρα</h2><span>Ιστορίες από τον ορατό και τον αόρατο κόσμο</span></div>
