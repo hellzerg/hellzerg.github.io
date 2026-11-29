@@ -686,7 +686,7 @@ function renderCategories() {
     button.className = `category-button${category === activeCategory ? " is-active" : ""}`;
     button.type = "button";
     button.dataset.category = category;
-    button.textContent = category === "Όλα" ? "Όλα τα άρθρα" : category;
+    button.textContent = category === "Όλα" ? "Όλες οι μελέτες" : category;
     button.setAttribute("aria-pressed", String(category === activeCategory));
     button.addEventListener("click", () => {
       activeCategory = category;
