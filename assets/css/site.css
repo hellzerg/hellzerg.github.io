@@ -492,7 +492,7 @@ body {
   isolation: isolate;
   color: var(--ink);
   background: var(--surround);
-  transition: background-color 1s ease, color .85s ease;
+  transition: background-color .46s cubic-bezier(.22,.61,.36,1), color .42s ease-out;
 }
 
 body::before,
@@ -502,7 +502,7 @@ body::after {
   inset: -8%;
   content: "";
   pointer-events: none;
-  transition: opacity 1.2s ease;
+  transition: opacity .52s ease-in-out;
   animation: dream-drift 34s ease-in-out infinite alternate;
 }
 
@@ -538,13 +538,13 @@ body::after {
     linear-gradient(90deg, rgba(132, 112, 149, .035), transparent 5%, transparent 95%, rgba(132, 112, 149, .035)),
     var(--paper);
   box-shadow: 0 12px 54px rgba(48, 39, 67, .11);
-  transition: background-color .9s ease, border-color .9s ease, box-shadow .9s ease;
+  transition: background-color .44s ease-out, border-color .42s ease-out, box-shadow .44s ease-out;
 }
 
 .masthead-title__name {
   color: var(--ink);
   text-shadow: 0 2px 0 rgba(255,255,255,.18), 0 8px 26px rgba(130, 102, 143, .08);
-  transition: color .9s ease, text-shadow .9s ease;
+  transition: color .42s ease-out, text-shadow .42s ease-out;
 }
 .masthead-title__gazette,
 .masthead-title__the,
@@ -562,7 +562,7 @@ body::after {
   border-color: var(--rule-light);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: background-color .9s ease, border-color .9s ease, box-shadow .9s ease;
+  transition: background-color .44s ease-out, border-color .42s ease-out, box-shadow .44s ease-out;
 }
 .category-button { color: var(--ink-soft); }
 .category-button:hover,
@@ -706,7 +706,7 @@ a:focus-visible { outline-color: var(--oxblood); }
 
 body {
   background: var(--surround);
-  transition: background-color 1.2s ease, color 1s ease;
+  transition: background-color .48s cubic-bezier(.22,.61,.36,1), color .42s ease-out;
 }
 
 body::before {
@@ -992,7 +992,7 @@ body::after {
   border-radius: 12px;
   background: var(--dream-card);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--dream-shadow) 48%, transparent);
-  transition: transform .32s cubic-bezier(.2,.7,.2,1), border-color .32s ease, box-shadow .32s ease, background-color .8s ease;
+  transition: transform .32s cubic-bezier(.2,.7,.2,1), border-color .32s ease, box-shadow .32s ease, background-color .42s ease-out;
 }
 .story-card:hover {
   border-color: color-mix(in srgb, var(--oxblood) 36%, var(--rule-light));
@@ -2012,7 +2012,7 @@ html[data-theme="night"] .masthead::after {
   font: 600 .57rem/1 var(--sans);
   letter-spacing: .035em;
   white-space: nowrap;
-  transition: color .25s ease, background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+  transition: color .24s ease, background-color .32s ease-out, border-color .32s ease-out, box-shadow .32s ease-out;
 }
 
 .theme-toggle:hover {
@@ -2039,6 +2039,8 @@ html[data-theme="night"] .masthead::after {
   border: 1px solid var(--rule-light);
   border-radius: 999px;
   background: color-mix(in srgb, var(--paper-deep) 82%, var(--dream-gold) 18%);
+  box-shadow: inset 0 1px 3px rgba(35, 28, 48, .08);
+  transition: background-color .38s ease-out, border-color .38s ease-out, box-shadow .38s ease-out;
 }
 
 .theme-toggle__sun,
@@ -2063,7 +2065,7 @@ html[data-theme="night"] .masthead::after {
   border-radius: 50%;
   background: var(--paper-light);
   box-shadow: 0 1px 4px rgba(30, 24, 42, .2);
-  transition: transform .28s cubic-bezier(.2, .75, .25, 1), background-color .3s ease;
+  transition: transform .36s cubic-bezier(.2,.8,.2,1), background-color .34s ease-out, box-shadow .34s ease-out;
 }
 
 .theme-toggle[aria-checked="true"] .theme-toggle__thumb {
@@ -2072,6 +2074,7 @@ html[data-theme="night"] .masthead::after {
 
 .theme-toggle[aria-checked="true"] .theme-toggle__track {
   background: color-mix(in srgb, #514a79 70%, var(--paper-deep));
+  box-shadow: inset 0 1px 8px rgba(187, 170, 239, .13);
 }
 
 .theme-toggle[aria-checked="true"] .theme-toggle__sun { opacity: .48; }
@@ -2092,4 +2095,27 @@ html[data-theme="night"] .masthead::after {
   .theme-toggle__thumb,
   .theme-toggle__sun,
   .theme-toggle__moon { transition: none !important; }
+}
+
+/* Ήπια μετάβαση ανάμεσα στην ηλιακή και τη σεληνιακή όψη.
+   Μεταβάλλονται μόνο χρώματα και φωτεινότητα — όχι διάταξη ή φίλτρα. */
+.masthead-rule,
+.masthead-rule--top,
+.masthead-rule--bottom,
+.masthead-ornament,
+.site-footer,
+.article-header-rule {
+  transition: color .42s ease-out, border-color .42s ease-out, background-color .42s ease-out;
+}
+
+.theme-toggle__track {
+  will-change: background-color;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, body::before, body::after, .site-shell, .category-nav,
+  .masthead-rule, .masthead-rule--top, .masthead-rule--bottom,
+  .masthead-ornament, .site-footer, .article-header-rule, .theme-toggle__track {
+    transition: none !important;
+  }
 }

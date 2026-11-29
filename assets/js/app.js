@@ -13,6 +13,7 @@ let articles = [];
 let activeCategory = "Όλα";
 
 const themeToggle = document.querySelector("#theme-toggle");
+const themeToggleLabel = document.querySelector("#theme-toggle-label");
 const THEME_STORAGE_KEY = "oneiropolos-theme";
 
 function getSavedTheme() {
@@ -28,6 +29,11 @@ function applyTheme(theme, persist = false) {
   document.documentElement.dataset.theme = selectedTheme;
   themeColor?.setAttribute("content", selectedTheme === "night" ? "#1d2037" : "#fbf4f1");
   themeToggle?.setAttribute("aria-checked", String(selectedTheme === "night"));
+  themeToggleLabel && (themeToggleLabel.textContent = selectedTheme === "night" ? "Σεληνιακή όψη" : "Ηλιακή όψη");
+  themeToggle?.setAttribute("aria-label", "Εναλλαγή ηλιακής και σεληνιακής όψης");
+  if (themeToggle) {
+    themeToggle.title = selectedTheme === "night" ? "Μετάβαση στην ηλιακή όψη" : "Μετάβαση στη σεληνιακή όψη";
+  }
 
   if (persist) {
     try {
