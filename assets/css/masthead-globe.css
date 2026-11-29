@@ -1,0 +1,51 @@
+/* Ονειροπόλος — μηχανική υδρόγειος στην αριστερή πλευρά της κεφαλίδας. */
+.masthead::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: clamp(18px, 2vw, 26px);
+  width: clamp(118px, 15vw, 188px);
+  aspect-ratio: 725 / 744;
+  content: "";
+  background: url("../images/oneiropolos-globe.webp") center / contain no-repeat;
+  opacity: .36;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform: translateY(-47%) rotate(1deg);
+  animation: globe-drift 18s ease-in-out infinite alternate;
+}
+
+html[data-theme="night"] .masthead::before {
+  opacity: .43;
+  mix-blend-mode: screen;
+  filter: saturate(.92) hue-rotate(12deg);
+}
+
+@keyframes globe-drift {
+  from { transform: translateY(-49%) rotate(-.8deg); }
+  to { transform: translateY(-43%) rotate(.8deg); }
+}
+
+@media (max-width: 900px) {
+  .masthead::before {
+    left: 18px;
+    width: clamp(88px, 12vw, 118px);
+    opacity: .30;
+  }
+
+  html[data-theme="night"] .masthead::before { opacity: .38; }
+}
+
+@media (max-width: 620px) {
+  .masthead::before {
+    left: 8px;
+    width: 64px;
+    opacity: .18;
+  }
+
+  html[data-theme="night"] .masthead::before { opacity: .25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead::before { animation: none !important; }
+}

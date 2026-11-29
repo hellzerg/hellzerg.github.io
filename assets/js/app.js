@@ -415,20 +415,90 @@ function renderSourcesSection(titleText, lines, startIndex, markdownUrl) {
   return { element: section, nextIndex: index };
 }
 
+function splitMarkdownTableRow(line) {
+  let value = line.trim();
+  if (value.startsWith("|")) value = value.slice(1);
+  if (value.endsWith("|")) value = value.slice(0, -1);
+  return value.split("|").map(cell => cell.trim().replace(/\\\|/g, "|"));
+}
+
+function isMarkdownTableStart(lines, index) {
+  if (index < 0 || index + 1 >= lines.length || !lines[index].includes("|")) return false;
+  if (!lines[index + 1].includes("|")) return false;
+  const separators = splitMarkdownTableRow(lines[index + 1]);
+  return separators.length > 1 && separators.every(cell => /^:?-{3,}:?$/.test(cell));
+}
+
+function appendMarkdownTableCell(value, cell, markdownUrl) {
+  const paragraphs = value.split(/<br>\s*<br>/i);
+  for (const paragraphText of paragraphs) {
+    const paragraph = document.createElement("p");
+    const lines = paragraphText.split(/<br>/i);
+    lines.forEach((line, lineIndex) => {
+      if (lineIndex) paragraph.append(document.createElement("br"));
+      appendInline(paragraph, line, markdownUrl);
+    });
+    cell.append(paragraph);
+  }
+}
+
+function renderMarkdownTable(lines, startIndex, markdownUrl) {
+  const headers = splitMarkdownTableRow(lines[startIndex]);
+  const wrapper = document.createElement("div");
+  wrapper.className = "article-table-scroll";
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute("role", "region");
+  wrapper.setAttribute("aria-label", `Συγκριτικός πίνακας: ${headers.join(", ")}. Σε μικρές οθόνες μπορείτε να μετακινηθείτε οριζόντια.`);
+
+  const table = document.createElement("table");
+  table.className = "article-table";
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+  for (const label of headers) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = label;
+    headerRow.append(th);
+  }
+  thead.append(headerRow);
+
+  const tbody = document.createElement("tbody");
+  let index = startIndex + 2;
+  while (index < lines.length && lines[index].trim() && lines[index].includes("|")) {
+    const values = splitMarkdownTableRow(lines[index]);
+    if (values.length === headers.length) {
+      const row = document.createElement("tr");
+      values.forEach((value, cellIndex) => {
+        const cell = document.createElement("td");
+        if (cellIndex === 3) cell.className = "article-table__interpretation";
+        appendMarkdownTableCell(value, cell, markdownUrl);
+        row.append(cell);
+      });
+      tbody.append(row);
+    }
+    index++;
+  }
+
+  table.append(thead, tbody);
+  wrapper.append(table);
+  return { element: wrapper, nextIndex: index };
+}
+
 function renderMarkdown(markdown, markdownUrl) {
   const fragment = document.createDocumentFragment();
   const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
   let index = 0;
   let prioritizedArticleImage = false;
 
-  const isBlockStart = line =>
+  const isBlockStart = (line, lineIndex) =>
     /^\s{0,3}(#{1,6})\s+/.test(line) ||
     /^\s{0,3}(!\[[^\]]*\]\([^)]*\))\s*$/.test(line) ||
     /^\s{0,3}(?:[-*_]\s*){3,}$/.test(line) ||
     /^\s{0,3}>/.test(line) ||
     /^\s{0,3}[-*+]\s+/.test(line) ||
     /^\s{0,3}\d+\.\s+/.test(line) ||
-    /^\s{0,3}```/.test(line);
+    /^\s{0,3}```/.test(line) ||
+    isMarkdownTableStart(lines, lineIndex);
 
   while (index < lines.length) {
     const line = lines[index];
@@ -447,6 +517,13 @@ function renderMarkdown(markdown, markdownUrl) {
       appendInline(element, heading[2], markdownUrl);
       fragment.append(element);
       index++;
+      continue;
+    }
+
+    if (isMarkdownTableStart(lines, index)) {
+      const table = renderMarkdownTable(lines, index, markdownUrl);
+      fragment.append(table.element);
+      index = table.nextIndex;
       continue;
     }
 
@@ -528,7 +605,7 @@ function renderMarkdown(markdown, markdownUrl) {
 
     const paragraphLines = [line.trim()];
     index++;
-    while (index < lines.length && lines[index].trim() && !isBlockStart(lines[index])) {
+    while (index < lines.length && lines[index].trim() && !isBlockStart(lines[index], index)) {
       paragraphLines.push(lines[index].trim());
       index++;
     }
