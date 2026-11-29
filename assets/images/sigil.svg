@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ονειροπόλος sigil">
+  <rect width="64" height="64" rx="9" fill="#f1eadc"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#29251f" stroke-width="1.7"/>
+  <circle cx="32" cy="32" r="21.5" fill="none" stroke="#9b896e" stroke-width=".8"/>
+  <path d="M32 9.5 37.2 26.8 54.5 32l-17.3 5.2L32 54.5l-5.2-17.3L9.5 32l17.3-5.2Z" fill="#702d32"/>
+  <circle cx="32" cy="32" r="4.2" fill="#f1eadc" stroke="#29251f" stroke-width="1.2"/>
+</svg>

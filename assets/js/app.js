@@ -3,6 +3,7 @@ const INDEX_URL = new URL("articles/index.json", SITE_ROOT);
 const app = document.querySelector("#app");
 const categoryList = document.querySelector("#category-list");
 const publicationDate = document.querySelector("#publication-date");
+const PUBLICATION_NAME = "Ονειροπόλος";
 
 let articles = [];
 let activeCategory = "All";
@@ -296,6 +297,7 @@ function renderCategories() {
 }
 
 function renderHome() {
+  document.title = PUBLICATION_NAME;
   const visible = articles.filter(article => activeCategory === "All" || article.category === activeCategory);
   if (visible.length === 0) {
     app.innerHTML = `<div class="empty-state">No dispatches have appeared under this heading.</div>`;
@@ -337,12 +339,14 @@ function renderHome() {
 function renderArticle(slug) {
   const article = articles.find(item => item.slug === slug);
   if (!article) {
+    document.title = `Dispatch unavailable · ${PUBLICATION_NAME}`;
     app.innerHTML = `<div class="empty-state"><strong>That dispatch is missing.</strong>The archive contains no record under that reference.</div>`;
     return;
   }
 
   const category = escapeHtml(article.category || "Unclassified");
   const title = escapeHtml(article.title || "Untitled dispatch");
+  document.title = `${article.title || "Untitled dispatch"} · ${PUBLICATION_NAME}`;
   const excerpt = escapeHtml(article.excerpt || "");
   const author = escapeHtml(article.author || "The Editor");
   const date = escapeHtml(formatDate(article.date));
@@ -375,7 +379,7 @@ function renderArticle(slug) {
 
   const footer = document.createElement("div");
   footer.className = "article-footer";
-  footer.textContent = "End of dispatch · The Nocturne Gazette";
+  footer.textContent = `End of dispatch · ${PUBLICATION_NAME}`;
 
   page.append(back, header, prose, endmark, footer);
   app.replaceChildren(page);

@@ -1,15 +1,14 @@
-# The Nocturne Gazette
+# Ονειροπόλος
 
-A small, framework-free newspaper-style publication for GitHub Pages. It uses plain HTML, CSS and JavaScript modules; articles are written in Markdown and loaded in the browser. There is no build step, backend, package manager or runtime dependency.
+A small, framework-free Victorian / cosmic-horror newspaper for GitHub Pages. It uses plain HTML, CSS and JavaScript modules; articles are written in Markdown and loaded in the browser. There is no build step, backend, package manager or runtime dependency.
 
 ## Publish with GitHub Pages
 
-1. Create a GitHub repository and copy the contents of this folder into its root.
-2. In **Settings → Pages**, choose **Deploy from a branch**.
-3. Select your branch (usually `main`) and the `/ (root)` folder, then save.
-4. Open the published Pages URL after deployment.
+1. Copy the contents of this folder into the root of your existing `username.github.io` repository, replacing the matching site files.
+2. Keep your current GitHub Pages publishing configuration and working deployment workflow unchanged.
+3. Commit and push. The existing Pages deployment will publish the updated site.
 
-The site is written to work both at a user/organisation Pages root and under a project Pages sub-path (for example, `/my-paper/`).
+The site works at a user/organisation Pages root and under a project Pages sub-path (for example, `/my-paper/`). `.nojekyll` is included as a safeguard so Markdown articles and other static files are not processed by Jekyll when branch-based publishing is used.
 
 ## Add an article
 
@@ -85,6 +84,7 @@ A standalone image becomes a responsive editorial figure with a caption. On desk
 .
 ├── index.html
 ├── README.md
+├── .nojekyll
 ├── articles/
 │   ├── index.json
 │   └── *.md
