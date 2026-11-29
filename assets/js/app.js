@@ -6,6 +6,8 @@ const categoryNav = document.querySelector(".category-nav");
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const publicationDate = document.querySelector("#publication-date");
 const PUBLICATION_NAME = "Ονειροπόλος";
+const IMAGE_DIMENSIONS = Object.freeze({"assets/images/nomisma-trapezes-naites-ippotes/52.jpg":[669,446],"assets/images/nomisma-trapezes-naites-ippotes/8af66c5dc58816bc268078f0a282584e.jpg":[600,579],"assets/images/nomisma-trapezes-naites-ippotes/Banchieri-LN-1024x693-1-768x520.jpg":[768,520],"assets/images/nomisma-trapezes-naites-ippotes/The-execution-of-Jacques-de-Molay.jpg":[460,623],"assets/images/nomisma-trapezes-naites-ippotes/a16d1e6fcbb1444ee1d1ce39583e6b9f-678x381-1.jpg":[678,381],"assets/images/nomisma-trapezes-naites-ippotes/ducat-1519.jpg":[805,398],"assets/images/apokryfos-symvolismos-lambda/41HstRNAH1L.jpg":[333,500],"assets/images/apokryfos-symvolismos-lambda/Capture-768x724.png":[768,724],"assets/images/apokryfos-symvolismos-lambda/Five-Eyes-1-768x480.jpg":[768,480],"assets/images/apokryfos-symvolismos-lambda/atlantis_lost_empire.jpg":[400,299],"assets/images/apokryfos-symvolismos-lambda/child-sacrifice-to-canaanite-gods.png":[304,400],"assets/images/apokryfos-symvolismos-lambda/dfg.png":[737,327],"assets/images/apokryfos-symvolismos-lambda/sparta_logo.png":[622,250],"assets/images/apokryfos-symvolismos-lambda/unnamed.jpg":[512,270],"assets/images/apokryfos-symvolismos-lambda/zipped-mouth-300x225-1.png":[300,225],"assets/images/diafores-ellinikis-kai-evraikis-palias-diathikis/masoretic-text.jpg":[735,734],"assets/images/diafores-ellinikis-kai-evraikis-palias-diathikis/septua.jpg":[300,406],"assets/images/diafores-ellinikis-kai-evraikis-palias-diathikis/septua2-1-701x1024.jpg":[701,1024],"assets/images/gnostikes-sektes-kai-oi-pepoithiseis-tous/1-WXWR_ldDlS7rYlTR37mpbg-768x567.jpeg":[768,567],"assets/images/gnostikes-sektes-kai-oi-pepoithiseis-tous/1336203152-gnostic-1.jpg":[500,428],"assets/images/gnostikes-sektes-kai-oi-pepoithiseis-tous/29983-cain-slaying-abel-jacopo-palma-1590.800w.tn_-768x510.jpg":[768,510],"assets/images/gnostikes-sektes-kai-oi-pepoithiseis-tous/Jesus_Image_on_a_Manichaean_Temple_Banner-768x788.jpg":[768,788],"assets/images/gnostikes-sektes-kai-oi-pepoithiseis-tous/bsbr210402400l.jpg":[600,504],"assets/images/gnostikes-sektes-kai-oi-pepoithiseis-tous/cross-symbol.gif":[400,324],"assets/images/gnostikes-sektes-kai-oi-pepoithiseis-tous/mother-mandaean-mandi-evas-art-design-220x300.jpg":[220,300],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/112403638_hi035796561-768x432.jpg":[768,432],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/140828132531-02-world-war-ii-0828-768x432.jpg":[768,432],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/19193965279-225x300.jpg":[225,300],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/51OVv9dmIWL._AC_SY780_-234x300.jpg":[234,300],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/51V3DUlAyNL._AC_SY780_-200x300.jpg":[200,300],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/800px-Emblem_of_the_Nazi_German_Antarctic_Expedition.svg_-300x300.png":[300,300],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/91cPFUMUoL._AC_UL600_SR600600_-300x300.jpg":[300,300],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/BlackSun.svg_-300x300.png":[300,300],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Bundesarchiv_Bild_146-1973-010-11_Schwester_in_einem_Lebensbornheim-751x1024.jpg":[751,1024],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Deutsches_Reich_Mothers_Cross_of_Honour-207x300.jpg":[207,300],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Flag_of_the_Order_of_New_Templars.svg_-300x200.png":[300,200],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/IMG_1299-768x576.jpg":[768,576],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Julleuchtergroup-797-768x512.jpg":[768,512],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Lebensborn-Germany-2ba71c5-300x199.jpg":[300,199],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Recreated_Color-07H-248x300.png":[248,300],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Thule_Society.png":[600,941],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Vril-ya_bazaar_program_cover-227x300.jpg":[227,300],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/img_5725-239x300.jpg":[239,300],"assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/methode_times_prod_web_bin_60dbb238-e9cd-11e8-a9c0-ffbf0f2a8629-1.png":[750,500],"assets/images/o-vios-tou-apostolikou-patera-polykarpou/1.jpg":[964,971],"assets/images/o-vios-tou-apostolikou-patera-polykarpou/9aafda6cfe89a14d462e11afdb6ea99d-the-cathedral-venice-italy.jpg":[624,351],"assets/images/o-vios-tou-apostolikou-patera-polykarpou/Burghers_michael_saintpolycarp-227x300.jpg":[227,300],"assets/images/o-vios-tou-apostolikou-patera-polykarpou/delete-768x487.png":[768,487],"assets/images/o-vios-tou-apostolikou-patera-polykarpou/policarpo-227x300.jpg":[227,300]});
+const WEBP_IMAGE_PATHS = new Set(["assets/images/apokryfos-symvolismos-lambda/Capture-768x724.png","assets/images/apokryfos-symvolismos-lambda/Five-Eyes-1-768x480.jpg","assets/images/apokryfos-symvolismos-lambda/atlantis_lost_empire.jpg","assets/images/apokryfos-symvolismos-lambda/child-sacrifice-to-canaanite-gods.png","assets/images/apokryfos-symvolismos-lambda/dfg.png","assets/images/apokryfos-symvolismos-lambda/sparta_logo.png","assets/images/apokryfos-symvolismos-lambda/unnamed.jpg","assets/images/apokryfos-symvolismos-lambda/zipped-mouth-300x225-1.png","assets/images/diafores-ellinikis-kai-evraikis-palias-diathikis/septua.jpg","assets/images/gnostikes-sektes-kai-oi-pepoithiseis-tous/bsbr210402400l.jpg","assets/images/gnostikes-sektes-kai-oi-pepoithiseis-tous/mother-mandaean-mandi-evas-art-design-220x300.jpg","assets/images/nomisma-trapezes-naites-ippotes/8af66c5dc58816bc268078f0a282584e.jpg","assets/images/nomisma-trapezes-naites-ippotes/Banchieri-LN-1024x693-1-768x520.jpg","assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/800px-Emblem_of_the_Nazi_German_Antarctic_Expedition.svg_-300x300.png","assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/BlackSun.svg_-300x300.png","assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Deutsches_Reich_Mothers_Cross_of_Honour-207x300.jpg","assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Flag_of_the_Order_of_New_Templars.svg_-300x200.png","assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Julleuchtergroup-797-768x512.jpg","assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Lebensborn-Germany-2ba71c5-300x199.jpg","assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Recreated_Color-07H-248x300.png","assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Thule_Society.png","assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/Vril-ya_bazaar_program_cover-227x300.jpg","assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/img_5725-239x300.jpg","assets/images/o-nazismos-kai-oi-apokryfistikes-tou-kataboles/methode_times_prod_web_bin_60dbb238-e9cd-11e8-a9c0-ffbf0f2a8629-1.png","assets/images/o-vios-tou-apostolikou-patera-polykarpou/Burghers_michael_saintpolycarp-227x300.jpg","assets/images/o-vios-tou-apostolikou-patera-polykarpou/delete-768x487.png"]);
 
 let articles = [];
 let activeCategory = "Όλα";
@@ -47,6 +49,82 @@ function escapeHtml(value = "") {
   return String(value).replace(/[&<>"']/g, character => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
+}
+
+function getSiteAssetPath(value) {
+  try {
+    const url = new URL(value, SITE_ROOT);
+    const rootPath = SITE_ROOT.pathname.endsWith("/") ? SITE_ROOT.pathname : `${SITE_ROOT.pathname}/`;
+    if (url.origin !== SITE_ROOT.origin || !url.pathname.startsWith(rootPath)) return null;
+    return decodeURIComponent(url.pathname.slice(rootPath.length));
+  } catch {
+    return null;
+  }
+}
+
+function getOptimizedImageUrl(value) {
+  try {
+    const url = new URL(value, SITE_ROOT);
+    const rootPath = SITE_ROOT.pathname.endsWith("/") ? SITE_ROOT.pathname : `${SITE_ROOT.pathname}/`;
+    if (url.origin !== SITE_ROOT.origin || !url.pathname.startsWith(rootPath)) return null;
+    const assetPath = getSiteAssetPath(url.href);
+    if (!assetPath || !WEBP_IMAGE_PATHS.has(assetPath)) return null;
+    url.pathname = url.pathname.replace(/\.(?:jpe?g|png)$/i, ".webp");
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function getImageDimensions(value) {
+  const path = getSiteAssetPath(value);
+  return path ? IMAGE_DIMENSIONS[path] ?? null : null;
+}
+
+function responsivePictureMarkup(value, className, options = {}) {
+  const imageUrl = escapeHtml(value);
+  const optimizedUrl = getOptimizedImageUrl(value);
+  const dimensions = getImageDimensions(value);
+  const sizeAttributes = dimensions ? ` width="${dimensions[0]}" height="${dimensions[1]}"` : "";
+  const loading = options.loading === "eager" ? "eager" : "lazy";
+  const priority = options.priority ? ' fetchpriority="high"' : (loading === "lazy" ? ' fetchpriority="low"' : "");
+  const source = optimizedUrl
+    ? `<source type="image/webp" srcset="${escapeHtml(optimizedUrl)}">`
+    : "";
+
+  return `<picture class="responsive-picture">${source}<img class="${className}" src="${imageUrl}" alt="${escapeHtml(options.alt ?? "")}"${sizeAttributes} loading="${loading}" decoding="async"${priority}></picture>`;
+}
+
+function createResponsivePicture(value, options = {}) {
+  const picture = document.createElement("picture");
+  picture.className = options.inline ? "inline-picture" : "responsive-picture";
+
+  const optimizedUrl = getOptimizedImageUrl(value);
+  if (optimizedUrl) {
+    const source = document.createElement("source");
+    source.type = "image/webp";
+    source.srcset = optimizedUrl;
+    picture.append(source);
+  }
+
+  const image = document.createElement("img");
+  image.src = value;
+  image.alt = options.alt ?? "";
+  image.className = options.className ?? "";
+  image.loading = options.loading === "eager" ? "eager" : "lazy";
+  image.decoding = "async";
+  if (options.priority) image.fetchPriority = "high";
+  else image.fetchPriority = "low";
+  if (options.title) image.title = options.title;
+
+  const dimensions = getImageDimensions(value);
+  if (dimensions) {
+    image.width = dimensions[0];
+    image.height = dimensions[1];
+  }
+
+  picture.append(image);
+  return picture;
 }
 
 const FRONTMATTER_FIELDS = new Map([
@@ -112,14 +190,13 @@ function appendInline(parent, source, markdownUrl) {
     if (match[1]) {
       const imageUrl = safeUrl(match[3], markdownUrl);
       if (imageUrl) {
-        const image = document.createElement("img");
-        image.src = imageUrl;
-        image.alt = match[2];
-        image.loading = "lazy";
-        image.decoding = "async";
-        image.className = "inline-image";
-        if (match[4]) image.title = match[4];
-        parent.append(image);
+        parent.append(createResponsivePicture(imageUrl, {
+          alt: match[2],
+          title: match[4],
+          className: "inline-image",
+          inline: true,
+          loading: "lazy"
+        }));
       } else {
         parent.append(document.createTextNode(match[0]));
       }
@@ -342,6 +419,7 @@ function renderMarkdown(markdown, markdownUrl) {
   const fragment = document.createDocumentFragment();
   const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
   let index = 0;
+  let prioritizedArticleImage = false;
 
   const isBlockStart = line =>
     /^\s{0,3}(#{1,6})\s+/.test(line) ||
@@ -378,12 +456,14 @@ function renderMarkdown(markdown, markdownUrl) {
       if (imageUrl) {
         const figure = document.createElement("figure");
         figure.className = "article-figure";
-        const image = document.createElement("img");
-        image.src = imageUrl;
-        image.alt = imageLine[1];
-        image.loading = "lazy";
-        image.decoding = "async";
-        figure.append(image);
+        const isPriorityImage = !prioritizedArticleImage;
+        prioritizedArticleImage = true;
+        figure.append(createResponsivePicture(imageUrl, {
+          alt: imageLine[1],
+          title: imageLine[3],
+          loading: isPriorityImage ? "eager" : "lazy",
+          priority: isPriorityImage
+        }));
         const captionText = imageLine[3] || imageLine[1];
         if (captionText) {
           const caption = document.createElement("figcaption");
@@ -478,30 +558,29 @@ function articleCard(article, featured = false) {
   const articleTitle = escapeHtml(article.title || "Χωρίς τίτλο");
   const category = escapeHtml(article.category || "Χωρίς κατηγορία");
   const excerpt = escapeHtml(article.excerpt || "");
-  const author = escapeHtml(article.author || "Η Σύνταξη");
   const date = escapeHtml(formatDate(article.date));
 
   if (featured) {
     return `
       <article class="lead-story">
-        ${imageUrl ? `<a class="lead-story__image-link" href="${articleHref}" tabindex="-1" aria-hidden="true"><img class="lead-story__image" src="${imageUrl}" alt="" loading="lazy"></a>` : ""}
+        ${imageUrl ? `<a class="lead-story__image-link" href="${articleHref}" tabindex="-1" aria-hidden="true">${responsivePictureMarkup(imageUrl, "lead-story__image", { loading: "eager", priority: true })}</a>` : ""}
         <div class="lead-story__content">
           <span class="article-kicker">${category}</span>
           <h3><a href="${articleHref}">${articleTitle}</a></h3>
           <p class="story-excerpt">${excerpt}</p>
-          <div class="article-byline">Συντάκτης: ${author} &nbsp; · &nbsp; ${date}</div>
+          <div class="article-byline">${date}</div>
         </div>
       </article>`;
   }
 
   return `
     <article class="story-card">
-      ${imageUrl ? `<a class="story-card__image-link" href="${articleHref}" tabindex="-1" aria-hidden="true"><img class="story-card__image" src="${imageUrl}" alt="" loading="lazy"></a>` : ""}
+      ${imageUrl ? `<a class="story-card__image-link" href="${articleHref}" tabindex="-1" aria-hidden="true">${responsivePictureMarkup(imageUrl, "story-card__image", { loading: "lazy" })}</a>` : ""}
       <div class="story-card__body">
         <span class="article-kicker">${category}</span>
         <h3><a href="${articleHref}">${articleTitle}</a></h3>
         <p>${excerpt}</p>
-        <div class="article-byline">${date} &nbsp; · &nbsp; ${author}</div>
+        <div class="article-byline">${date}</div>
       </div>
     </article>`;
 }
@@ -573,7 +652,7 @@ function renderHome() {
     </section>
     ${archive.length ? `
       <section class="archive-section" aria-labelledby="archive-heading">
-        <div class="section-heading"><h2 id="archive-heading">Περισσότερες αναγνώσεις</h2><span>Από το συντακτικό γραφείο</span></div>
+        <div class="section-heading"><h2 id="archive-heading">Περισσότερες αναγνώσεις</h2></div>
         <div class="archive-grid">${archive.map(article => articleCard(article)).join("")}</div>
       </section>` : ""}`;
 }

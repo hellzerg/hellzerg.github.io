@@ -1734,3 +1734,124 @@ body::after {
     font-size: clamp(1rem, 4vw, 1.16rem);
   }
 }
+
+
+/* Βελτιστοποιήσεις απόδοσης — χωρίς αλλαγή της οπτικής ταυτότητας. */
+.responsive-picture { display: block; }
+.article-prose .inline-picture {
+  display: inline-block;
+  max-width: min(100%, 520px);
+  vertical-align: middle;
+}
+.article-prose .inline-picture img.inline-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 320px;
+  height: auto;
+}
+
+/* Αφαίρεση ακριβού blur από το σταθερό μενού κατηγοριών. */
+.category-nav {
+  background: var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Το κινούμενο φίλτρο σκιάς του λογοτύπου αντικαθίσταται από στατική σκιά. */
+.masthead-title__name {
+  animation: none;
+  filter: none;
+  text-shadow: 0 3px 11px color-mix(in srgb, var(--oxblood) 12%, transparent);
+}
+
+/* Μικρότερη επιβάρυνση σε κινητές συσκευές και κάρτες εκτός οθόνης. */
+@supports (content-visibility: auto) {
+  .archive-grid > .story-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 360px;
+  }
+}
+
+@media (hover: none) {
+  .lead-story__image,
+  .story-card__image { transition: none; }
+}
+
+
+/* Ονειροπόλος — ατμοσφαιρικά τηλεσκόπια στην κεφαλίδα. */
+.masthead {
+  position: relative;
+}
+
+.masthead::after {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: clamp(28px, 5.2vw, 78px);
+  width: clamp(118px, 15vw, 188px);
+  aspect-ratio: 540 / 549;
+  content: "";
+  background: url("../images/oneiropolos-telescope.webp") center / contain no-repeat;
+  opacity: .32;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform: translateY(-47%) rotate(-1deg);
+  animation: telescope-drift 15s ease-in-out infinite alternate;
+}
+
+.masthead > .masthead-rule,
+.masthead > .masthead-title {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="night"] .masthead::after {
+  opacity: .42;
+  mix-blend-mode: screen;
+  filter: saturate(.9) hue-rotate(12deg);
+}
+
+@keyframes telescope-drift {
+  from { transform: translateY(-49%) rotate(-1deg); }
+  to { transform: translateY(-43%) rotate(1deg); }
+}
+
+/* Smaller article headlines keep long Greek titles calm and readable. */
+.article-header h1 {
+  max-width: 24ch;
+  font-size: clamp(2rem, 4.2vw, 3.55rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+@media (max-width: 900px) {
+  .masthead::after {
+    right: 24px;
+    width: clamp(88px, 15vw, 132px);
+    opacity: .27;
+  }
+
+  html[data-theme="night"] .masthead::after { opacity: .36; }
+}
+
+@media (max-width: 620px) {
+  .masthead::after {
+    top: 51%;
+    right: 10px;
+    width: 76px;
+    opacity: .2;
+  }
+
+  html[data-theme="night"] .masthead::after { opacity: .27; }
+
+  .article-header h1 {
+    max-width: 23ch;
+    font-size: clamp(1.65rem, 7.3vw, 2.4rem);
+    line-height: 1.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead::after { animation: none !important; }
+}
