@@ -2159,3 +2159,257 @@ html[data-theme="night"] .masthead::after {
 @media (prefers-reduced-motion: reduce) {
   .site-shell { transition: none !important; }
 }
+
+
+/* Ονειροπόλος — πιο εκλεπτυσμένη ελληνική τυπογραφία και συμπαγής κεφαλίδα μελέτης. */
+:root {
+  --serif: "Constantia", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --display: "Palatino Linotype", "Constantia", Georgia, serif;
+  --sans: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+}
+
+body {
+  font-family: var(--serif);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+}
+
+.lead-story h3,
+.side-dispatch h3,
+.story-card h3,
+.section-heading h2,
+.empty-edition h1,
+.site-footer__name {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+.article-header {
+  padding: clamp(22px, 3vw, 30px) clamp(17px, 3vw, 26px) clamp(21px, 2.8vw, 27px);
+}
+
+.article-header h1 {
+  max-width: 25ch;
+  margin: 0 auto;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.65vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.028em;
+  text-wrap: balance;
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px 11px;
+  margin-top: 13px;
+  color: var(--ink-faint);
+  font-family: var(--sans);
+  font-size: .68rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .035em;
+  text-transform: none;
+}
+
+.article-meta__category {
+  padding: 4px 10px 5px;
+  border: 1px solid color-mix(in srgb, var(--dream-gold) 43%, var(--rule-light));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dream-gold) 9%, var(--paper-light));
+  color: var(--oxblood-dark);
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+
+.article-meta__separator {
+  color: var(--dream-gold);
+  font-size: .75rem;
+  line-height: 1;
+}
+
+.article-meta time {
+  padding: 0;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: .67rem;
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.article-deck {
+  max-width: 62ch;
+  margin: 12px auto 0;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.article-header-rule {
+  margin-top: 19px;
+}
+
+.article-prose {
+  font-family: var(--serif);
+  font-size: clamp(1.04rem, 1.1vw, 1.12rem);
+  line-height: 1.86;
+  letter-spacing: .003em;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+
+.article-prose h2,
+.article-prose h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -.018em;
+}
+
+.article-prose h2 { font-size: clamp(1.55rem, 2.3vw, 1.85rem); }
+.article-prose h3 { font-size: clamp(1.23rem, 1.8vw, 1.42rem); }
+
+.article-prose blockquote {
+  font-family: var(--serif);
+  letter-spacing: 0;
+}
+
+.story-card h3,
+.side-dispatch h3,
+.lead-story h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+@media (max-width: 620px) {
+  .article-header { padding: 22px 15px 21px; }
+  .article-header h1 {
+    max-width: 22ch;
+    font-size: clamp(1.72rem, 7vw, 2.45rem);
+    line-height: 1.13;
+    letter-spacing: -.022em;
+  }
+  .article-meta { margin-top: 11px; gap: 6px 9px; }
+  .article-meta__category { font-size: .61rem; }
+  .article-meta time { font-size: .64rem; }
+  .article-deck { margin-top: 10px; font-size: .96rem; line-height: 1.55; }
+  .article-header-rule { margin-top: 16px; }
+  .article-prose { font-size: 1.04rem; line-height: 1.82; }
+}
+
+
+/* Ονειροπόλος — ενιαίο διακοσμητικό πλαίσιο για κάθε ενσωματωμένη εικόνα μελέτης.
+   Οι αυτοτελείς εικόνες παραμένουν μέσα στο ήδη πλαισιωμένο .article-figure.
+   Ο κανόνας καλύπτει επίσης εικόνες μέσα σε παραγράφους, πίνακες και πηγές. */
+.article-prose .inline-picture {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: min(100%, 560px);
+  margin: .72em .3em;
+  padding: 8px;
+  overflow: visible;
+  border: 1px solid var(--rule-light);
+  border-radius: 13px;
+  background:
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--dream-glow) 34%, transparent),
+      transparent 48%),
+    var(--dream-card);
+  box-shadow:
+    0 11px 26px color-mix(in srgb, var(--dream-shadow) 48%, transparent),
+    inset 0 0 0 3px color-mix(in srgb, var(--paper-light) 38%, transparent);
+  vertical-align: middle;
+  isolation: isolate;
+}
+
+.article-prose .inline-picture::before,
+.article-prose .inline-picture::after {
+  position: absolute;
+  z-index: 2;
+  color: var(--dream-gold);
+  font-size: .76rem;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 1px 5px var(--dream-shadow);
+}
+
+.article-prose .inline-picture::before {
+  top: 4px;
+  left: 5px;
+  content: "✧";
+}
+
+.article-prose .inline-picture::after {
+  right: 5px;
+  bottom: 4px;
+  content: "✧";
+}
+
+.article-prose .inline-picture img.inline-image {
+  display: block;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  max-height: min(340px, 52vh);
+  height: auto;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--rule-light) 88%, var(--dream-gold));
+  border-radius: 8px;
+  background: var(--paper-light);
+  object-fit: contain;
+  vertical-align: middle;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper) 50%, transparent);
+}
+
+/* Σε πίνακες οι εικόνες αποκτούν το ίδιο πλαίσιο, αλλά μικρότερο αποτύπωμα. */
+.article-prose .article-table .inline-picture {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: .55em auto;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.article-prose .article-table .inline-picture img.inline-image {
+  max-height: 190px;
+  padding: 3px;
+  border-radius: 6px;
+}
+
+/* Οι εικόνες που τυχόν περιέχονται στις βιβλιογραφικές αναφορές πλαισιώνονται επίσης. */
+.article-prose .article-sources .inline-picture {
+  max-width: min(100%, 360px);
+  padding: 6px;
+  margin-block: .5em;
+}
+
+@media (max-width: 620px) {
+  .article-prose .inline-picture {
+    max-width: 100%;
+    margin: .65em .1em;
+    padding: 6px;
+    border-radius: 11px;
+  }
+
+  .article-prose .inline-picture img.inline-image {
+    max-height: min(290px, 48vh);
+    padding: 4px;
+  }
+
+  .article-prose .article-table .inline-picture img.inline-image {
+    max-height: 155px;
+  }
+}
