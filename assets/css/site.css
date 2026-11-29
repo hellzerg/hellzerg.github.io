@@ -2136,6 +2136,8 @@ html[data-theme="night"] .masthead::after {
     linear-gradient(90deg, rgba(132, 112, 149, .035), transparent 5%, transparent 95%, rgba(132, 112, 149, .035));
   background-repeat: no-repeat, no-repeat;
   background-size: min(610px, 49vw) auto, 100% 100%;
+  /* The planet remains anchored to the viewport while every route scrolls. */
+  background-attachment: fixed, scroll;
   background-position: right -142px center, center;
 }
 
@@ -2148,6 +2150,7 @@ html[data-theme="night"] .masthead::after {
 @media (max-width: 620px) {
   .site-shell {
     background-size: min(390px, 88vw) auto, 100% 100%;
+    background-attachment: fixed, scroll;
     background-position: right -150px 58%, center;
   }
 
@@ -2411,5 +2414,53 @@ body {
 
   .article-prose .article-table .inline-picture img.inline-image {
     max-height: 155px;
+  }
+}
+
+/* Ονειροπόλος — εξομάλυνση κύλισης σε κινητές συσκευές.
+   Εφαρμόζεται μόνο σε μικρές οθόνες με αφή. */
+@media (max-width: 720px) and (hover: none) and (pointer: coarse) {
+  /* Μην παρεμβάλλεται ομαλή κύλιση του εγγράφου στη φυσική αφή. */
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Οι μεγάλες ατμοσφαιρικές επιφάνειες γίνονται στατικές και
+     κυλούν μαζί με το έγγραφο, αποφεύγοντας συνεχές compositing. */
+  body::before,
+  body::after {
+    position: absolute;
+    inset: 0;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Το χαρτί παραμένει διακριτικό χωρίς fixed blended overlay. */
+  .paper-grain {
+    position: absolute;
+    mix-blend-mode: normal;
+    opacity: .035;
+  }
+
+  /* Σε κινητό το μενού ακολουθεί τη φυσική ροή της σελίδας.
+     Αποφεύγεται το sticky στοιχείο μέσα στο clipped site shell. */
+  .category-nav {
+    position: static;
+    top: auto;
+    animation: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Οι συγκριτικοί πίνακες κρατούν οριζόντια αφή,
+     χωρίς sticky επικεφαλίδες μέσα σε nested scroller. */
+  .article-table-scroll {
+    touch-action: pan-x pan-y;
+    overscroll-behavior-y: auto;
+  }
+
+  .article-table thead th {
+    position: static;
   }
 }
