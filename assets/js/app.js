@@ -721,10 +721,10 @@ function renderHome() {
   app.innerHTML = `
     <div class="edition-line">
       <span class="edition-line__left">${activeCategory === "Όλα" ? "Η παρούσα έκδοση" : escapeHtml(activeCategory)}</span>
-      <span class="edition-line__right">${visible.length} ${visible.length === 1 ? "άρθρο" : "άρθρα"} · Για όσους αγαπούν να χάνονται στις ιστορίες</span>
+      <span class="edition-line__right">${visible.length} ${visible.length === 1 ? "μελέτη" : "μελέτες"} · Για όσους αγαπούν να χάνονται στις ιστορίες</span>
     </div>
     <section aria-labelledby="latest-heading">
-      <div class="section-heading"><h2 id="latest-heading">Πρόσφατα άρθρα</h2><span>Ιστορίες από τον ορατό και τον αόρατο κόσμο</span></div>
+      <div class="section-heading"><h2 id="latest-heading">Πρόσφατες μελέτες</h2><span>Ιστορίες από τον ορατό και τον αόρατο κόσμο</span></div>
       <div class="front-page-grid">
         ${articleCard(lead, true)}
         <div class="side-dispatches">
@@ -734,13 +734,13 @@ function renderHome() {
               <h3><a href="#/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title || "Χωρίς τίτλο")}</a></h3>
               <p>${escapeHtml(article.excerpt || "")}</p>
               <div class="article-byline">${escapeHtml(formatDate(article.date))}</div>
-            </article>`).join("") : `<p class="empty-state">Σύντομα θα προστεθούν κι άλλες ιστορίες.</p>`}
+            </article>`).join("") : `<p class="empty-state">Σύντομα θα προστεθούν κι άλλες μελέτες.</p>`}
         </div>
       </div>
     </section>
     ${archive.length ? `
       <section class="archive-section" aria-labelledby="archive-heading">
-        <div class="section-heading"><h2 id="archive-heading">Περισσότερες αναγνώσεις</h2></div>
+        <div class="section-heading"><h2 id="archive-heading">Περισσότερες μελέτες</h2></div>
         <div class="archive-grid">${archive.map(article => articleCard(article)).join("")}</div>
       </section>` : ""}`;
 }
@@ -748,8 +748,8 @@ function renderHome() {
 function renderArticle(slug) {
   const article = articles.find(item => item.slug === slug);
   if (!article) {
-    document.title = `Το άρθρο δεν είναι διαθέσιμο · ${PUBLICATION_NAME}`;
-    app.innerHTML = `<div class="empty-state"><strong>Το άρθρο δεν βρέθηκε.</strong>Δεν υπάρχει καταχώριση στο αρχείο με αυτήν τη διεύθυνση.</div>`;
+    document.title = `Η μελέτη δεν είναι διαθέσιμη · ${PUBLICATION_NAME}`;
+    app.innerHTML = `<div class="empty-state"><strong>Η μελέτη δεν βρέθηκε.</strong>Δεν υπάρχει καταχώριση στο αρχείο με αυτήν τη διεύθυνση.</div>`;
     return;
   }
 
@@ -787,7 +787,7 @@ function renderArticle(slug) {
 
   const footer = document.createElement("div");
   footer.className = "article-footer";
-  footer.textContent = `Τέλος άρθρου · ${PUBLICATION_NAME}`;
+  footer.textContent = `Τέλος μελέτης · ${PUBLICATION_NAME}`;
 
   page.append(back, header, prose, endmark, footer);
   app.replaceChildren(page);
@@ -811,8 +811,8 @@ async function initialize() {
     const response = await fetch(INDEX_URL);
     if (!response.ok) throw new Error(`Could not load article index (${response.status}).`);
     const index = await response.json();
-    const paths = Array.isArray(index) ? index : (index["άρθρα"] ?? index.articles);
-    if (!Array.isArray(paths)) throw new Error("Το αρχείο καταλόγου πρέπει να περιέχει έναν πίνακα «άρθρα».");
+    const paths = Array.isArray(index) ? index : (index["μελέτες"] ?? index["άρθρα"] ?? index.articles);
+    if (!Array.isArray(paths)) throw new Error("Το αρχείο καταλόγου πρέπει να περιέχει έναν κατάλογο μελετών.");
 
     const loaded = await Promise.all(paths.map(async path => {
       const articleUrl = new URL(path, SITE_ROOT);
@@ -829,7 +829,7 @@ async function initialize() {
     handleRoute();
   } catch (error) {
     console.error(error);
-    app.innerHTML = `<div class="error-state"><strong>Δεν ήταν δυνατή η φόρτωση της έκδοσης.</strong><p>Ελέγξτε ότι το αρχείο <code>articles/index.json</code> και όλα τα άρθρα που αναφέρονται σε αυτό έχουν δημοσιευτεί.</p></div>`;
+    app.innerHTML = `<div class="error-state"><strong>Δεν ήταν δυνατή η φόρτωση της έκδοσης.</strong><p>Ελέγξτε ότι το αρχείο <code>articles/index.json</code> και όλες οι μελέτες που αναφέρονται σε αυτό έχουν δημοσιευτεί.</p></div>`;
   }
 }
 
