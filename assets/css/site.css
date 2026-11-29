@@ -1690,3 +1690,47 @@ body::after {
   .article-prose .article-source__link { transition: none !important; }
   .article-sources .article-source:hover { transform: none !important; }
 }
+
+
+/* Ονειροπόλος — πιο διακριτική κεφαλίδα και τίτλοι αρχικής σελίδας. */
+.masthead-title {
+  margin-top: 9px;
+  margin-bottom: 10px;
+}
+
+.masthead-title__name {
+  font-size: clamp(2.4rem, 6.8vw, 5.25rem);
+}
+
+.lead-story h3 {
+  font-size: clamp(1.7rem, 3vw, 2.55rem);
+  line-height: 1.08;
+}
+
+.side-dispatch h3 {
+  font-size: clamp(1.1rem, 1.5vw, 1.42rem);
+  line-height: 1.18;
+}
+
+.story-card h3 {
+  font-size: clamp(1.04rem, 1.25vw, 1.28rem);
+  line-height: 1.18;
+}
+
+@media (max-width: 620px) {
+  .masthead-title__name {
+    font-size: clamp(2.1rem, 10vw, 3.05rem);
+  }
+
+  .lead-story h3 {
+    font-size: clamp(1.48rem, 6.6vw, 2.05rem);
+  }
+
+  .side-dispatch h3 {
+    font-size: clamp(1.08rem, 4.8vw, 1.27rem);
+  }
+
+  .story-card h3 {
+    font-size: clamp(1rem, 4vw, 1.16rem);
+  }
+}

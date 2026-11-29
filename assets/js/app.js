@@ -590,7 +590,6 @@ function renderArticle(slug) {
   const title = escapeHtml(article.title || "Χωρίς τίτλο");
   document.title = `${article.title || "Χωρίς τίτλο"} · ${PUBLICATION_NAME}`;
   const excerpt = escapeHtml(article.excerpt || "");
-  const author = escapeHtml(article.author || "Η Σύνταξη");
   const date = escapeHtml(formatDate(article.date));
   const body = renderMarkdown(article.content, article.url);
 
@@ -607,7 +606,7 @@ function renderArticle(slug) {
     <span class="article-kicker">${category}</span>
     <h1>${title}</h1>
     <p class="article-deck">${excerpt}</p>
-    <div class="article-meta"><span>Συντάκτης: ${author}</span><span class="article-meta__separator">✦</span><time>${date}</time></div>
+    <div class="article-meta"><time>${date}</time></div>
     <hr class="article-header-rule">`;
 
   const prose = document.createElement("div");
